@@ -47,3 +47,4 @@ Status: draft, nothing booked yet. Flights set the dates; stays and activities a
 
 - 2026-11-30: repository created, first draft of the itinerary page published.
 - 2026-11-30: Okinawa changed from Chatan (city, car) to Zamami island (4 nights) + Naha (1 night); Seoul > Okinawa flight moved to 09:20.
+- 2026-11-30: photos added (Wikimedia Commons, hotlinked via Special:FilePath, credits on the page).

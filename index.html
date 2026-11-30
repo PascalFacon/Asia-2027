@@ -201,6 +201,20 @@
   .footer { background: var(--deep); color: rgba(255,255,255,0.55); text-align: center; padding: 30px; font-size: 0.8em; margin-top: 50px; }
   .footer .updated { font-family: 'SF Mono', 'Consolas', monospace; opacity: 0.6; font-size: 0.85em; margin-top: 6px; }
 
+
+  .photo { margin: -18px -22px 14px; border-radius: 10px 10px 0 0; overflow: hidden; position: relative; background: var(--sand); }
+  .photo img { width: 100%; height: 240px; object-fit: cover; display: block; }
+  .photo.solo { margin: 18px 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .photo.solo img { height: 260px; }
+  .photo figcaption { position: absolute; right: 8px; bottom: 7px; font-size: 10.5px; color: #fff; background: rgba(0,0,0,0.5); padding: 1px 8px; border-radius: 8px; line-height: 1.6; }
+  .photo figcaption a, .banner-credit a { color: #fff; text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,0.6); }
+  .stop-banner.has-photo { background-size: cover; background-position: center; min-height: 280px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .stop-banner.has-photo p { text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+  .banner-credit { position: absolute; right: 12px; bottom: 8px; font-size: 10.5px; opacity: 0.8; }
+  .credits { font-size: 0.8em; color: var(--slate); columns: 2; column-gap: 28px; }
+  .credits li { margin: 0 0 4px 16px; break-inside: avoid; }
+  @media (max-width: 640px) { .photo img { height: 200px; } .credits { columns: 1; } }
+
   @media (max-width: 640px) {
     .hero { padding: 54px 22px 42px; }
     .hero h1 { font-size: 2.3em; }
@@ -215,6 +229,7 @@
     .nav { display: none; }
     .hero, .stop-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .map-container { display: none; }
+    .photo img { height: 160px; }
     .day { page-break-inside: avoid; }
   }
 </style>
@@ -346,14 +361,16 @@
   </div>
 
   <!-- ============ SEOUL ============ -->
-  <div class="stop-banner seoul" id="seoul">
+  <div class="stop-banner seoul has-photo" id="seoul" style="background-image: linear-gradient(120deg, rgba(15,22,35,0.82), rgba(15,22,35,0.35)), url('https://commons.wikimedia.org/wiki/Special:FilePath/Seoul_City_Wall_and_Downtown_Seoul_from_Inwangsan_in_2023.jpg?width=1280');">
     <div class="kicker">Stop 1 &bull; 3 nachten &bull; di 6 tot vr 9 juli</div>
     <h2>Seoul</h2>
     <p>Basis in Jongno, tegenover het Gyeongbokgung-paleis. Alles met de metro: lijn 3 (Anguk) en lijn 5 (Gwanghwamun) liggen op een paar minuten wandelen. Begin juli is het moessonseizoen (jangma): reken op warme, vochtige dagen met buien. Daarom staat er een regenplan bij.</p>
+    <div class="banner-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Seoul_City_Wall_and_Downtown_Seoul_from_Inwangsan_in_2023.jpg" target="_blank">Wikimedia Commons</a></div>
   </div>
 
   <h3>Verblijf</h3>
   <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg?width=960" alt="Jogyesa-tempel naast het hotel" loading="lazy"><figcaption>Jogyesa, naast het hotel &bull; Foto: <a href="https://commons.wikimedia.org/wiki/File:Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg" target="_blank">Richard Mortel</a></figcaption></figure>
     <div class="place-type">Appartementhotel &bull; 3 nachten &bull; voorstel</div>
     <div class="place-name"><a href="https://www.discoverasr.com/en/somerset-serviced-residence/korea-south/somerset-palace-seoul" target="_blank">Somerset Palace Seoul</a></div>
     <div class="place-address"><a href="https://maps.google.com/?q=Somerset+Palace+Seoul,+7+Yulgok-ro+2-gil,+Jongno-gu,+Seoul" target="_blank">7 Yulgok-ro 2-gil, Jongno-gu, Seoul 03143</a> &nbsp;&bull;&nbsp; +82 2 6730 8888</div>
@@ -383,6 +400,7 @@
       <li><span class="t">18:30</span>Wandeling langs de <strong>Cheonggyecheon</strong> (de beek in het centrum) naar de markt.</li>
     </ul>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gwangjang_Market%2C_Seoul_02.jpg?width=960" alt="Gwangjang-markt" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Gwangjang_Market%2C_Seoul_02.jpg" target="_blank">Bgag</a></figcaption></figure>
       <div class="place-type">Avondeten &bull; de enige activiteit vandaag</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Gwangjang+Market+Seoul" target="_blank">Gwangjang-markt</a></div>
       <div class="place-address">88 Changgyeonggung-ro, Jongno-gu &nbsp;&bull;&nbsp; metro Jongno 5-ga (lijn 1) of 25 min wandelen</div>
@@ -402,6 +420,7 @@
     </div>
     <div class="warn"><div class="tip-label">Let op</div>Gyeongbokgung is dinsdag dicht, daarom staat het vandaag. In Bukchon mogen toeristen alleen tussen 10:00 en 17:00 in de rode zone; daarbuiten is de boete &#8361;100.000.</div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg?width=960" alt="Troonzaal Geunjeongjeon in Gyeongbokgung" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg" target="_blank">Basile Morin</a></figcaption></figure>
       <div class="place-type">Ochtend &bull; 09:00</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Gyeongbokgung+Palace" target="_blank">Gyeongbokgung</a></div>
       <div class="place-address">2 minuten van het hotel</div>
@@ -409,11 +428,13 @@
       <div class="place-meta"><span class="pill">&#8361;3.000 pp</span></div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bukchon_Hanok_Village_01.jpg?width=960" alt="Hanok-huizen in Bukchon" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Bukchon_Hanok_Village_01.jpg" target="_blank">Bgag</a></figcaption></figure>
       <div class="place-type">Late ochtend &bull; 10:30</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Bukchon-ro+11-gil+Seoul" target="_blank">Bukchon en Samcheong-dong</a></div>
       <div class="place-desc">Wandel via Samcheong-dong omhoog door de hanok-straatjes. Rustig en stil blijven: hier wonen mensen. Lunch daarna in <strong>Ikseon-dong</strong>, een klein netwerk van hanok-steegjes met eethuisjes, minder druk dan Insadong.</div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Changdeokgung%2C_Seoul_-_Changdeokgung3136.jpg?width=960" alt="Buyongji-vijver in de Secret Garden" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Changdeokgung%2C_Seoul_-_Changdeokgung3136.jpg" target="_blank">lumoplank</a></figcaption></figure>
       <div class="place-type">Namiddag &bull; Engelse rondleiding 14:30</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Changdeokgung+Palace" target="_blank">Changdeokgung en de Secret Garden (Huwon)</a></div>
       <div class="place-address">metro Anguk (lijn 3), uitgang 3</div>
@@ -438,6 +459,7 @@
       </div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Seoul_Wall_with_the_N_Seoul_Tower_in_the_Background.jpg?width=960" alt="Stadsmuur op Inwangsan" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Seoul_Wall_with_the_N_Seoul_Tower_in_the_Background.jpg" target="_blank">Ethan Doyle White</a></figcaption></figure>
       <div class="place-type">Vroege ochtend &bull; 07:30</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Inwangsan+Mountain+Seoul" target="_blank">Inwangsan en de oude stadsmuur</a></div>
       <div class="place-address">start aan Sajik-park, 15 min wandelen of metro Gyeongbokgung (lijn 3)</div>
@@ -457,6 +479,7 @@
       <div class="place-desc">Oude fabrieken en schoenmakerijen, nu caf&eacute;s, pop-upwinkels van Koreaanse merken en conceptstores. Vooral iets voor de jongeren. Wie wil rusten, gaat terug naar het dakzwembad.</div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Typical_evening_in_Han_river_park_Seoul.jpg?width=960" alt="Zomeravond in een Hangang-park" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Typical_evening_in_Han_river_park_Seoul.jpg" target="_blank">Wikimedia Commons</a></figcaption></figure>
       <div class="place-type">Avond</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Yeouido+Hangang+Park" target="_blank">Yeouido Hangang Park: <em>chimaek</em> aan de rivier</a></div>
       <div class="place-address">metro Yeouinaru (lijn 5, rechtstreeks vanaf Gwanghwamun)</div>
@@ -496,6 +519,7 @@
       <div class="transport-route">Twee taxi&rsquo;s naar Tomari-haven (Tomarin), ca. 15 min</div>
       <div class="transport-details">Ongeveer &yen;1.500 per taxi. Alternatief: monorail (Yui Rail) tot Miebashi en 10 minuten wandelen, maar met koffers is de taxi makkelijker. Lunch en wat boodschappen in de buurt van de haven; bagage kan mee in de terminal.</div>
     </div>
+    <figure class="photo solo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Queen_Zamami_202407.jpg?width=960" alt="De snelle boot Queen Zamami" loading="lazy"><figcaption>de Queen Zamami &bull; Foto: <a href="https://commons.wikimedia.org/wiki/File:Queen_Zamami_202407.jpg" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <div class="transport">
       <div class="transport-label">Boot &bull; reserveren</div>
       <div class="transport-route">Queen Zamami 16:00 Tomari (noordpier) &rarr; Aka &rarr; Zamami 17:10</div>
@@ -512,14 +536,16 @@
   </div>
 
   <!-- ============ OKINAWA ============ -->
-  <div class="stop-banner okinawa" id="okinawa">
+  <div class="stop-banner okinawa has-photo" id="okinawa" style="background-image: linear-gradient(120deg, rgba(15,22,35,0.82), rgba(15,22,35,0.35)), url('https://commons.wikimedia.org/wiki/Special:FilePath/JAP_Zamami_Furuzamami_Beach.jpg?width=1280');">
     <div class="kicker">Stop 2 &bull; 4 nachten Zamami + 1 nacht Naha &bull; vr 9 tot wo 14 juli</div>
     <h2>Zamami, Kerama-eilanden</h2>
     <p>Een klein eiland in het Keramashoto National Park, 50 minuten varen van Naha. Witte stranden, koraal vlak bij de kust, zeeschildpadden en onbewoonde eilandjes rondom. Geen auto nodig: alles gaat te voet, met de fiets, het dorpsbusje of de boot. De laatste nacht slapen we in Naha, omdat de eerste boot pas om 11:10 aankomt en de vlucht naar Singapore om 09:35 vertrekt.</p>
+    <div class="banner-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:JAP_Zamami_Furuzamami_Beach.jpg" target="_blank">Grueslayer</a></div>
   </div>
 
   <h3>Verblijf op Zamami</h3>
   <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Zamamijima.jpg?width=960" alt="Haven van Zamami vanaf de heuvel" loading="lazy"><figcaption>de haven, het hotel ligt aan de pier &bull; Foto: <a href="https://commons.wikimedia.org/wiki/File:Zamamijima.jpg" target="_blank">Si-take</a></figcaption></figure>
     <div class="place-type">Hotel &bull; 4 nachten &bull; voorstel</div>
     <div class="place-name"><a href="https://maps.google.com/?q=Oceana+Portvillage+Zamami" target="_blank">Oceana Portvillage Zamami</a></div>
     <div class="place-address"><a href="https://maps.google.com/?q=Oceana+Portvillage+Zamami,+32+Aza+Zamami" target="_blank">32 Aza Zamami, Zamami-son, Okinawa 901-3402</a></div>
@@ -540,6 +566,7 @@
       </div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Furuzamami_beach_Okinawa_Zamami.jpg?width=960" alt="Furuzamami Beach" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Furuzamami_beach_Okinawa_Zamami.jpg" target="_blank">Hashi photo</a></figcaption></figure>
       <div class="place-type">De hele dag</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Furuzamami+Beach" target="_blank">Furuzamami Beach</a></div>
       <div class="place-address">dorpsbusje of 20 minuten wandelen over de heuvel</div>
@@ -547,6 +574,7 @@
       <div class="place-meta"><span class="pill free">strand gratis</span><span class="pill">bus &yen;300 pp</span></div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Takatuki_View_in_Zamami_Island_Okinawa001.jpg?width=960" alt="Uitzicht vanaf Takatsukiyama" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Takatuki_View_in_Zamami_Island_Okinawa001.jpg" target="_blank">Wikimedia Commons</a></figcaption></figure>
       <div class="place-type">Vroege avond</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Takatsukiyama+Observatory+Zamami" target="_blank">Wandelpad naar Takatsukiyama</a></div>
       <div class="place-desc">Een lus van 3 km (ongeveer 45 minuten) vanaf het toeristenkantoor aan de haven, door subtropisch bos naar twee uitkijkpunten boven het dorp, met zicht op de eilanden en het &ldquo;Kerama-blauw&rdquo;. Steil, maar kort. Ga rond 18:30 voor het avondlicht.</div>
@@ -564,12 +592,14 @@
       </div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sea_kayaking_Zamami_Okinawa.jpg?width=960" alt="Zeekajak bij Zamami" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Sea_kayaking_Zamami_Okinawa.jpg" target="_blank">Wikimedia Commons</a></figcaption></figure>
       <div class="place-type">Ochtend &bull; halve dag met gids &bull; reserveren</div>
       <div class="place-name">Kajak- en snorkeltocht naar Gahi of Agenashiku</div>
       <div class="place-desc">Met een gids peddel je naar een van de onbewoonde eilandjes tussen Zamami en Aka: helemaal wit zand, geen voorzieningen, en snorkelen boven het koraal. Duur 2 tot 3 uur, vertrek meestal om 10:00 of 13:00, beginners welkom. De lokale winkels halen je op aan het hotel of de haven. Kies een tocht waarbij snorkelen inbegrepen is.</div>
       <div class="place-meta"><span class="pill book">reserveren</span><span class="pill">ca. &yen;8.000&ndash;9.000 pp (prijzen 2026)</span></div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ama_beach_in_Zamami_Island.jpg?width=960" alt="Ama Beach" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Ama_beach_in_Zamami_Island.jpg" target="_blank">Hashi photo</a></figcaption></figure>
       <div class="place-type">Namiddag</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Ama+Beach+Zamami" target="_blank">Ama Beach</a></div>
       <div class="place-address">15 minuten wandelen of dorpsbusje</div>
@@ -593,6 +623,7 @@
       <div class="transport-details">Het kleine bootje tussen de eilanden vaart vier keer per dag heen en terug, &yen;300 pp per rit (uren van een gepubliceerd voorbeelduurrooster, ter plaatse nakijken). Er is ook een vroege afvaart om 07:45 voor wie de ochtend op Aka wil.</div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aka_Beach_And_Aka_Village_2010_%287788%29.JPG?width=960" alt="Strand en dorp van Aka" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Aka_Beach_And_Aka_Village_2010_%287788%29.JPG" target="_blank">Wikimedia Commons</a></figcaption></figure>
       <div class="place-type">Overdag</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Nishibama+Beach+Aka" target="_blank">Aka-eiland en Nishibama Beach</a></div>
       <div class="place-desc">Aka is nog kleiner en stiller dan Zamami. Wandel over de bruggen naar Geruma en Fukaji, met uitzicht op het turkooizen water eronder, en zwem en snorkel aan Nishibama Beach. Op Aka leven ook de kleine Kerama-herten. Lunch in het dorp bij de haven.</div>
@@ -616,12 +647,14 @@
       <div class="transport-details">Uitchecken om 10:00 en de pier ligt naast het hotel. Daarna twee taxi&rsquo;s naar het hotel in Naha (ca. 10 min) om de koffers af te zetten.</div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Naha_Shuri_Castle50s3s4500.jpg?width=960" alt="Kasteel Shuri" loading="lazy"><figcaption>foto van voor de brand van 2019 &bull; Foto: <a href="https://commons.wikimedia.org/wiki/File:Naha_Shuri_Castle50s3s4500.jpg" target="_blank">663highland</a></figcaption></figure>
       <div class="place-type">Namiddag &bull; de activiteit van vandaag</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Makishi+Public+Market+Naha" target="_blank">Makishi Public Market</a> en <a href="https://maps.google.com/?q=Shurijo+Castle" target="_blank">kasteel Shuri</a></div>
       <div class="place-address">alles met de monorail (Yui Rail): Makishi en Shuri liggen op dezelfde lijn als het hotel</div>
       <div class="place-desc">Lunch op de Makishi-markt: beneden kies je vis en schaaldieren, boven bereidt een restaurant ze voor een vast bedrag. Daarna met de monorail naar Shuri, het koninklijk paleis van het Ryukyu-rijk. De rode hoofdhal (Seiden) brandde af in 2019 en is sinds 23 november 2026 weer open; we zijn er in het eerste jaar na de heropening.</div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Naha_Okinawa_Japan_Monorail-01.jpg?width=960" alt="Yui Rail-monorail in Naha" loading="lazy"><figcaption>de monorail, het hotel ligt aan station Tsubogawa &bull; Foto: <a href="https://commons.wikimedia.org/wiki/File:Naha_Okinawa_Japan_Monorail-01.jpg" target="_blank">Uwe Aranas</a></figcaption></figure>
       <div class="place-type">Overnachting &bull; 1 nacht</div>
       <div class="place-name"><a href="https://all.accor.com/hotel/8725/index.en.shtml" target="_blank">Mercure Okinawa Naha</a></div>
       <div class="place-address"><a href="https://maps.google.com/?q=26.205548,127.679079" target="_blank">3-3-19 Tsubogawa, Naha 900-0025</a> (GPS van Accor: 26.205548, 127.679079) &nbsp;&bull;&nbsp; +81 98 855 7111</div>
@@ -666,14 +699,16 @@
   </div>
 
   <!-- ============ SINGAPORE ============ -->
-  <div class="stop-banner singapore" id="singapore">
+  <div class="stop-banner singapore has-photo" id="singapore" style="background-image: linear-gradient(120deg, rgba(15,22,35,0.82), rgba(15,22,35,0.35)), url('https://commons.wikimedia.org/wiki/Special:FilePath/Singapore_Gardens_by_the_Bay_viewed_from_Marina_Bay_Sands_bei_Nacht_04.jpg?width=1280');">
     <div class="kicker">Stop 3 &bull; 3 nachten &bull; wo 14 tot za 17 juli</div>
     <h2>Singapore</h2>
     <p>Basis in Bugis, tussen Kampong Glam, Little India en het centrum. Twee MRT-lijnen op wandelafstand. Rond 31&deg;C met korte, harde buien in de namiddag: plan buitenactiviteiten in de ochtend en na zonsondergang, en hou de middag voor de airco, het zwembad of een hawker centre.</p>
+    <div class="banner-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Singapore_Gardens_by_the_Bay_viewed_from_Marina_Bay_Sands_bei_Nacht_04.jpg" target="_blank">Zairon</a></div>
   </div>
 
   <h3>Verblijf</h3>
   <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hotel_Mercure%2C_Middle_Road%2C_Singapur%2C_2023-08-16%2C_DD_04.jpg?width=960" alt="Mercure Singapore Bugis" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Hotel_Mercure%2C_Middle_Road%2C_Singapur%2C_2023-08-16%2C_DD_04.jpg" target="_blank">Diego Delso</a></figcaption></figure>
     <div class="place-type">Hotel &bull; 3 nachten &bull; voorstel</div>
     <div class="place-name"><a href="https://all.accor.com/hotel/A0D7/index.en.shtml" target="_blank">Mercure Singapore Bugis</a></div>
     <div class="place-address"><a href="https://maps.google.com/?q=1.299523,103.853104" target="_blank">122 Middle Road, Singapore 188973</a> (GPS van Accor: 1.299523, 103.853104)</div>
@@ -692,6 +727,7 @@
       </div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/2016-04-03_Supertree_Grove%2C_Gardens_by_the_Bay_15.jpg?width=960" alt="Supertree Grove" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:2016-04-03_Supertree_Grove%2C_Gardens_by_the_Bay_15.jpg" target="_blank">Maksym Kozlenko</a></figcaption></figure>
       <div class="place-type">Avond &bull; vanaf 18:30</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Supertree+Grove+Gardens+by+the+Bay" target="_blank">Gardens by the Bay: Supertree Grove en Garden Rhapsody</a></div>
       <div class="place-address">MRT Bugis &rarr; Bayfront (Downtown Line, 2 haltes)</div>
@@ -710,6 +746,7 @@
       </div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Singapore_Pulau_Ubin_Chek_Jawa_34.jpg?width=960" alt="Chek Jawa op Pulau Ubin" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Singapore_Pulau_Ubin_Chek_Jawa_34.jpg" target="_blank">Zairon</a></figcaption></figure>
       <div class="place-type">Ochtend &bull; vertrek 07:30</div>
       <div class="place-name"><a href="https://www.nparks.gov.sg/pulau-ubin" target="_blank">Pulau Ubin</a></div>
       <div class="place-address">MRT naar Tanah Merah, bus 2 naar Changi Village, ca. 1 uur</div>
@@ -722,6 +759,7 @@
       <div class="place-desc">Uitrusten tijdens de warmste uren en de dagelijkse bui.</div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_Sultan_and_Bussorah_Street%2C_Singapore%2C_in_the_evening_-_20140418.jpg?width=960" alt="Sultan-moskee en Bussorah Street" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Masjid_Sultan_and_Bussorah_Street%2C_Singapore%2C_in_the_evening_-_20140418.jpg" target="_blank">Wikimedia Commons</a></figcaption></figure>
       <div class="place-type">Avond</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Kampong+Glam+Singapore" target="_blank">Kampong Glam</a></div>
       <div class="place-address">10 minuten wandelen van het hotel</div>
@@ -739,6 +777,7 @@
       </div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Henderson_Waves_augusti_2023.jpg?width=960" alt="Henderson Waves" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Henderson_Waves_augusti_2023.jpg" target="_blank">Johan Jönsson</a></figcaption></figure>
       <div class="place-type">Ochtend &bull; 08:00</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Henderson+Waves" target="_blank">Southern Ridges en Henderson Waves</a></div>
       <div class="place-address">start aan HortPark (MRT Labrador Park of Haw Par Villa)</div>
@@ -746,6 +785,7 @@
       <div class="place-meta"><span class="pill free">gratis</span></div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tiong_Bahru_Market_and_Food_Centre.JPG?width=960" alt="Tiong Bahru Market" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Tiong_Bahru_Market_and_Food_Centre.JPG" target="_blank">Terence Ong</a></figcaption></figure>
       <div class="place-type">Lunch</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Tiong+Bahru+Market" target="_blank">Tiong Bahru Market</a></div>
       <div class="place-desc">Hawker centre in een wijk met art-deco-flats uit de jaren 1930. Probeer <em>chwee kueh</em>, <em>char kway teow</em> en <em>lor mee</em>. Iedereen kiest zijn eigen kraam; reken op S$5 tot S$8 per gerecht.</div>
@@ -756,6 +796,7 @@
       <div class="place-desc">De Buddha Tooth Relic Temple (gratis, schouders en knie&euml;n bedekt) en de Sri Mariamman, de oudste hindoetempel van de stad. Bubble tea of <em>kaya toast</em> als tussendoortje. Bij een bui: terug naar het hotel.</div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Singapore_%28SG%29%2C_Marina_Bay%2C_Night_View_--_2019_--_4697.jpg?width=960" alt="Marina Bay bij nacht" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Singapore_%28SG%29%2C_Marina_Bay%2C_Night_View_--_2019_--_4697.jpg" target="_blank">Wikimedia Commons</a></figcaption></figure>
       <div class="place-type">Avond</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Event+Plaza+Marina+Bay+Sands" target="_blank">Rond Marina Bay en de Spectra-show</a></div>
       <div class="place-desc">Eten in <strong>Lau Pa Sat</strong>: vanaf 19:00 gaat de straat ernaast dicht en worden er sat&eacute;grills op gezet. Wandel daarna langs de Merlion en over de Helix Bridge naar het Event Plaza voor <strong>Spectra</strong>, een gratis licht- en watershow van 15 minuten (20:00 en 21:00, op vrijdag ook 22:00).</div>
@@ -773,12 +814,14 @@
       </div>
     </div>
     <div class="place">
+    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Waterfall_in_the_Singapore_Botanic_Gardens.jpg?width=960" alt="Waterval in de Botanic Gardens" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Waterfall_in_the_Singapore_Botanic_Gardens.jpg" target="_blank">Maksym Kozlenko</a></figcaption></figure>
       <div class="place-type">Ochtend &bull; de activiteit van vandaag</div>
       <div class="place-name"><a href="https://maps.google.com/?q=Singapore+Botanic+Gardens" target="_blank">Singapore Botanic Gardens</a></div>
       <div class="place-address">MRT Botanic Gardens (Downtown Line, rechtstreeks vanaf Bencoolen)</div>
       <div class="place-desc">Werelderfgoed en gratis. Regenwoud midden in de stad, een zwanenmeer, en als enige betalende onderdeel de National Orchid Garden. Lunch in het Adam Road Food Centre, aan de ingang van de tuin (bekend om de <em>nasi lemak</em>).</div>
       <div class="place-meta"><span class="pill free">tuin gratis</span><span class="pill">orchideeëntuin ca. S$15</span></div>
     </div>
+    <figure class="photo solo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rain_Vortex_Jewel_Changi_Airport.jpg?width=960" alt="Rain Vortex in Jewel Changi" loading="lazy"><figcaption>Rain Vortex, Jewel Changi &bull; Foto: <a href="https://commons.wikimedia.org/wiki/File:Rain_Vortex_Jewel_Changi_Airport.jpg" target="_blank">kallerna</a></figcaption></figure>
     <ul class="timeline">
       <li><span class="t">14:00</span>Terug in het hotel: zwembad, douchen, inpakken (late check-out tot 18:00).</li>
       <li><span class="t">18:00</span>MRT naar Changi Airport, ca. 45 minuten.</li>
@@ -895,13 +938,46 @@
       <li>Eethuisjes (Zam Zam, Tongin-markt): algemene kennis en kaartvermeldingen, niet apart nagekeken. Uren en rustdagen v&oacute;&oacute;r vertrek checken. <span class="rel low">laag</span></li>
       <li>Weer: klimaatgemiddelden (KMA, JMA, MSS). Elk jaar anders. <span class="rel mid">middel</span></li>
     </ul>
+
+    <h3>Foto&rsquo;s</h3>
+    <p class="sources" style="margin-bottom:8px;">Alle foto&rsquo;s komen van Wikimedia Commons, met een vrije licentie (meestal Creative Commons). Auteur en licentie staan op de bestandspagina achter elke link. Van Somerset Palace Seoul en Mercure Okinawa Naha bestaan daar geen vrije foto&rsquo;s; daar staat een beeld van de buurt. Foto&rsquo;s van de hotels zelf vind je op hun eigen sites.</p>
+    <ul class="credits">
+      <li>Jogyesa-tempel naast het hotel: <a href="https://commons.wikimedia.org/wiki/File:Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg" target="_blank">Richard Mortel</a></li>
+      <li>Gwangjang-markt: <a href="https://commons.wikimedia.org/wiki/File:Gwangjang_Market%2C_Seoul_02.jpg" target="_blank">Bgag</a></li>
+      <li>Troonzaal Geunjeongjeon in Gyeongbokgung: <a href="https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg" target="_blank">Basile Morin</a></li>
+      <li>Hanok-huizen in Bukchon: <a href="https://commons.wikimedia.org/wiki/File:Bukchon_Hanok_Village_01.jpg" target="_blank">Bgag</a></li>
+      <li>Buyongji-vijver in de Secret Garden: <a href="https://commons.wikimedia.org/wiki/File:Changdeokgung%2C_Seoul_-_Changdeokgung3136.jpg" target="_blank">lumoplank</a></li>
+      <li>Stadsmuur op Inwangsan: <a href="https://commons.wikimedia.org/wiki/File:Seoul_Wall_with_the_N_Seoul_Tower_in_the_Background.jpg" target="_blank">Ethan Doyle White</a></li>
+      <li>Zomeravond in een Hangang-park: <a href="https://commons.wikimedia.org/wiki/File:Typical_evening_in_Han_river_park_Seoul.jpg" target="_blank">auteur op de bestandspagina</a></li>
+      <li>Haven van Zamami vanaf de heuvel: <a href="https://commons.wikimedia.org/wiki/File:Zamamijima.jpg" target="_blank">Si-take</a></li>
+      <li>Furuzamami Beach: <a href="https://commons.wikimedia.org/wiki/File:Furuzamami_beach_Okinawa_Zamami.jpg" target="_blank">Hashi photo</a></li>
+      <li>Uitzicht vanaf Takatsukiyama: <a href="https://commons.wikimedia.org/wiki/File:Takatuki_View_in_Zamami_Island_Okinawa001.jpg" target="_blank">auteur op de bestandspagina</a></li>
+      <li>Zeekajak bij Zamami: <a href="https://commons.wikimedia.org/wiki/File:Sea_kayaking_Zamami_Okinawa.jpg" target="_blank">auteur op de bestandspagina</a></li>
+      <li>Ama Beach: <a href="https://commons.wikimedia.org/wiki/File:Ama_beach_in_Zamami_Island.jpg" target="_blank">Hashi photo</a></li>
+      <li>Strand en dorp van Aka: <a href="https://commons.wikimedia.org/wiki/File:Aka_Beach_And_Aka_Village_2010_%287788%29.JPG" target="_blank">auteur op de bestandspagina</a></li>
+      <li>Kasteel Shuri: <a href="https://commons.wikimedia.org/wiki/File:Naha_Shuri_Castle50s3s4500.jpg" target="_blank">663highland</a></li>
+      <li>Yui Rail-monorail in Naha: <a href="https://commons.wikimedia.org/wiki/File:Naha_Okinawa_Japan_Monorail-01.jpg" target="_blank">Uwe Aranas</a></li>
+      <li>Mercure Singapore Bugis: <a href="https://commons.wikimedia.org/wiki/File:Hotel_Mercure%2C_Middle_Road%2C_Singapur%2C_2023-08-16%2C_DD_04.jpg" target="_blank">Diego Delso</a></li>
+      <li>Supertree Grove: <a href="https://commons.wikimedia.org/wiki/File:2016-04-03_Supertree_Grove%2C_Gardens_by_the_Bay_15.jpg" target="_blank">Maksym Kozlenko</a></li>
+      <li>Chek Jawa op Pulau Ubin: <a href="https://commons.wikimedia.org/wiki/File:Singapore_Pulau_Ubin_Chek_Jawa_34.jpg" target="_blank">Zairon</a></li>
+      <li>Sultan-moskee en Bussorah Street: <a href="https://commons.wikimedia.org/wiki/File:Masjid_Sultan_and_Bussorah_Street%2C_Singapore%2C_in_the_evening_-_20140418.jpg" target="_blank">auteur op de bestandspagina</a></li>
+      <li>Henderson Waves: <a href="https://commons.wikimedia.org/wiki/File:Henderson_Waves_augusti_2023.jpg" target="_blank">Johan Jönsson</a></li>
+      <li>Tiong Bahru Market: <a href="https://commons.wikimedia.org/wiki/File:Tiong_Bahru_Market_and_Food_Centre.JPG" target="_blank">Terence Ong</a></li>
+      <li>Marina Bay bij nacht: <a href="https://commons.wikimedia.org/wiki/File:Singapore_%28SG%29%2C_Marina_Bay%2C_Night_View_--_2019_--_4697.jpg" target="_blank">auteur op de bestandspagina</a></li>
+      <li>Waterval in de Botanic Gardens: <a href="https://commons.wikimedia.org/wiki/File:Waterfall_in_the_Singapore_Botanic_Gardens.jpg" target="_blank">Maksym Kozlenko</a></li>
+      <li>De snelle boot Queen Zamami: <a href="https://commons.wikimedia.org/wiki/File:Queen_Zamami_202407.jpg" target="_blank">auteur op de bestandspagina</a></li>
+      <li>Rain Vortex in Jewel Changi: <a href="https://commons.wikimedia.org/wiki/File:Rain_Vortex_Jewel_Changi_Airport.jpg" target="_blank">kallerna</a></li>
+      <li>Seoul vanaf Inwangsan: <a href="https://commons.wikimedia.org/wiki/File:Seoul_City_Wall_and_Downtown_Seoul_from_Inwangsan_in_2023.jpg" target="_blank">auteur op de bestandspagina</a></li>
+      <li>Furuzamami Beach: <a href="https://commons.wikimedia.org/wiki/File:JAP_Zamami_Furuzamami_Beach.jpg" target="_blank">Grueslayer</a></li>
+      <li>Gardens by the Bay bij nacht: <a href="https://commons.wikimedia.org/wiki/File:Singapore_Gardens_by_the_Bay_viewed_from_Marina_Bay_Sands_bei_Nacht_04.jpg" target="_blank">Zairon</a></li>
+    </ul>
   </div>
 
 </div>
 
 <div class="footer">
   Azi&euml; 2027 &nbsp;&bull;&nbsp; Seoul, Okinawa, Singapore &nbsp;&bull;&nbsp; 5 tot 18 juli 2027
-  <div class="updated">Versie 2, 30 november 2026: Okinawa wordt Zamami; ontwerp, nog niets geboekt</div>
+  <div class="updated">Versie 3, 30 november 2026: foto&rsquo;s toegevoegd; ontwerp, nog niets geboekt</div>
 </div>
 
 </body>
