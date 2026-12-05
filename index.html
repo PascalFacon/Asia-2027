@@ -4,235 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Azië 2027: Seoul, Okinawa, Singapore (5 tot 18 juli)</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
-
-  :root {
-    --deep: #1b2333;
-    --accent: #c8553d;
-    --accent-light: #e7a594;
-    --cream: #faf7f2;
-    --sand: #f1ebe1;
-    --slate: #4a5568;
-    --light-border: #e4ded3;
-    --sea: #1f6f78;
-    --sea-light: #e8f3f3;
-    --soft: #ffffff;
-    --seoul: #3b5b92;
-    --okinawa: #178a8a;
-    --singapore: #b8433a;
-    --warn: #8a5a00;
-    --warn-bg: #fff7e6;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Inter', -apple-system, sans-serif;
-    color: var(--deep);
-    background: var(--cream);
-    line-height: 1.7;
-    font-size: 15px;
-  }
-  a { color: var(--sea); }
-
-  .hero {
-    background: linear-gradient(135deg, #1b2333 0%, #3b5b92 35%, #178a8a 65%, #c8553d 100%);
-    color: white;
-    padding: 84px 40px 64px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='3'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='60' cy='60' r='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  }
-  .hero h1 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 3.4em; font-weight: 700; letter-spacing: -0.5px;
-    margin-bottom: 8px; position: relative;
-  }
-  .hero .subtitle {
-    font-size: 1.05em; font-weight: 300; opacity: 0.92;
-    letter-spacing: 2px; text-transform: uppercase; position: relative;
-  }
-  .hero .dates { margin-top: 22px; font-size: 0.95em; opacity: 0.88; position: relative; }
-  .hero .status {
-    display: inline-block; margin-top: 18px; position: relative;
-    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 20px; padding: 4px 14px; font-size: 0.8em; letter-spacing: 1px;
-  }
-
-  .nav {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(27,35,51,0.96); backdrop-filter: blur(6px);
-    padding: 10px 0;
-  }
-  .nav .container { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-  .nav a {
-    color: white; text-decoration: none; font-size: 0.8em; font-weight: 500;
-    padding: 5px 12px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.25);
-    letter-spacing: 0.5px;
-  }
-  .nav a:hover { background: rgba(255,255,255,0.12); }
-  .nav a.seoul { border-color: #7f9bd0; }
-  .nav a.okinawa { border-color: #5cc4c4; }
-  .nav a.singapore { border-color: #e88b83; }
-
-  .container { max-width: 840px; margin: 0 auto; padding: 0 24px; }
-
-  .overview { background: var(--deep); color: white; padding: 30px 0; }
-  .overview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
-  .overview-item .label { font-size: 0.7em; text-transform: uppercase; letter-spacing: 2px; opacity: 0.6; margin-bottom: 4px; }
-  .overview-item .value { font-family: 'Playfair Display', serif; font-size: 1.2em; font-weight: 600; }
-
-  .route {
-    background: var(--soft); border: 1px solid var(--light-border); border-radius: 12px;
-    padding: 18px 10px 8px; margin: 30px 0 10px;
-  }
-  .route svg { width: 100%; height: auto; display: block; }
-
-  .stop-banner {
-    margin: 60px 0 0; padding: 34px 30px; border-radius: 14px; color: white;
-    position: relative; overflow: hidden;
-  }
-  .stop-banner.seoul { background: linear-gradient(120deg, #24396a, #3b5b92); }
-  .stop-banner.okinawa { background: linear-gradient(120deg, #0f5e66, #178a8a); }
-  .stop-banner.singapore { background: linear-gradient(120deg, #7e2a25, #b8433a); }
-  .stop-banner .kicker { font-size: 0.72em; text-transform: uppercase; letter-spacing: 2.5px; opacity: 0.75; }
-  .stop-banner h2 { font-family: 'Playfair Display', serif; font-size: 2.3em; font-weight: 700; margin: 4px 0 6px; }
-  .stop-banner p { opacity: 0.92; font-size: 0.95em; max-width: 620px; }
-
-  .day { padding: 46px 0 26px; border-bottom: 1px solid var(--light-border); }
-  .day:last-of-type { border-bottom: none; }
-  .day-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
-  .day-number {
-    width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: white;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Playfair Display', serif; font-size: 1.4em; font-weight: 700; flex-shrink: 0;
-  }
-  .day-number.seoul { background: var(--seoul); }
-  .day-number.okinawa { background: var(--okinawa); }
-  .day-number.singapore { background: var(--singapore); }
-  .day-number.travel { background: var(--deep); }
-  .day-title { font-family: 'Playfair Display', serif; font-size: 1.65em; font-weight: 600; color: var(--deep); line-height: 1.3; }
-  .day-date { font-size: 0.85em; color: var(--slate); }
-
-  h3 {
-    font-family: 'Playfair Display', serif; font-size: 1.2em; font-weight: 600; color: var(--deep);
-    margin: 30px 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--accent-light); display: inline-block;
-  }
-
-  .transport {
-    background: var(--sea-light); border-left: 4px solid var(--sea); border-radius: 0 8px 8px 0;
-    padding: 16px 22px; margin: 18px 0;
-  }
-  .transport-label { font-size: 0.7em; text-transform: uppercase; letter-spacing: 2px; color: var(--sea); font-weight: 600; margin-bottom: 4px; }
-  .transport-route { font-family: 'Playfair Display', serif; font-size: 1.15em; font-weight: 600; margin-bottom: 4px; }
-  .transport-details { font-size: 0.9em; color: var(--slate); line-height: 1.8; }
-
-  .place {
-    background: var(--soft); border-radius: 10px; padding: 18px 22px; margin: 14px 0;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid var(--light-border);
-  }
-  .place-name { font-family: 'Playfair Display', serif; font-size: 1.1em; font-weight: 600; color: var(--deep); }
-  .place-name a { color: var(--deep); text-decoration: none; border-bottom: 1px solid var(--accent-light); }
-  .place-name a:hover { color: var(--accent); }
-  .place-type { display: inline-block; font-size: 0.7em; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
-  .place-address { font-size: 0.85em; color: var(--slate); margin-bottom: 6px; }
-  .place-address a { text-decoration: none; }
-  .place-desc { font-size: 0.92em; color: #374151; line-height: 1.7; }
-  .place-meta { margin-top: 8px; font-size: 0.8em; color: var(--slate); }
-  .pill {
-    display: inline-block; font-size: 0.75em; font-weight: 600; padding: 1px 9px; border-radius: 10px;
-    margin-right: 6px; background: var(--sand); color: var(--deep);
-  }
-  .pill.book { background: #fde8e3; color: #9a3412; }
-  .pill.free { background: #e6f4ea; color: #1e6b37; }
-
-  .map-container { border-radius: 10px; overflow: hidden; margin: 18px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--light-border); }
-  .map-container iframe { width: 100%; height: 280px; border: 0; display: block; }
-
-  .info-box { background: var(--sand); border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.9em; color: var(--slate); }
-  .info-box strong { color: var(--deep); }
-
-  .tip { background: #fdf1ee; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 13px 18px; margin: 14px 0; font-size: 0.9em; }
-  .tip-label { font-weight: 600; color: var(--accent); font-size: 0.78em; text-transform: uppercase; letter-spacing: 1px; }
-  .warn { background: var(--warn-bg); border-left: 4px solid #d99a00; border-radius: 0 8px 8px 0; padding: 13px 18px; margin: 14px 0; font-size: 0.9em; }
-  .warn .tip-label { color: var(--warn); }
-
-  .skip { background: var(--soft); border: 1px dashed var(--light-border); border-radius: 10px; padding: 14px 20px; margin: 16px 0; font-size: 0.88em; color: var(--slate); }
-  .skip strong { color: var(--deep); }
-  .skip ul { margin: 6px 0 0 18px; }
-
-  .timeline { list-style: none; margin: 10px 0; }
-  .timeline li { position: relative; padding: 0 0 12px 78px; font-size: 0.92em; }
-  .timeline li .t { position: absolute; left: 0; top: 0; width: 66px; font-weight: 600; color: var(--sea); font-size: 0.9em; }
-
-  .booking-ref {
-    background: var(--soft); border: 1px dashed var(--light-border); border-radius: 8px;
-    padding: 12px 18px; margin: 12px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.88em;
-  }
-  .booking-ref .ref-label { color: var(--slate); font-size: 0.8em; }
-  .booking-ref .ref-value { font-weight: 600; font-family: 'SF Mono', 'Consolas', monospace; color: var(--deep); }
-
-  table.list { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.86em; background: var(--soft); border-radius: 8px; overflow: hidden; }
-  table.list th { text-align: left; background: var(--deep); color: white; font-weight: 500; padding: 9px 10px; font-size: 0.9em; }
-  table.list td { padding: 9px 10px; border-bottom: 1px solid var(--light-border); vertical-align: top; }
-  table.list tr:last-child td { border-bottom: none; }
-  table.list td.code { font-family: 'SF Mono', 'Consolas', monospace; color: #9ca3af; }
-  .tablewrap { overflow-x: auto; }
-
-  .travelers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
-  .traveler { background: var(--soft); border: 1px solid var(--light-border); border-radius: 10px; padding: 14px 12px; text-align: center; }
-  .traveler-name { font-family: 'Playfair Display', serif; font-size: 1.1em; font-weight: 600; }
-  .traveler-meta { font-size: 0.78em; color: var(--slate); margin-top: 2px; }
-
-  .sources { font-size: 0.85em; color: var(--slate); }
-  .sources li { margin: 0 0 6px 18px; }
-  .rel { font-size: 0.75em; font-weight: 600; padding: 1px 7px; border-radius: 8px; margin-left: 4px; }
-  .rel.high { background: #e6f4ea; color: #1e6b37; }
-  .rel.mid { background: var(--warn-bg); color: var(--warn); }
-  .rel.low { background: #fde8e3; color: #9a3412; }
-
-  .footer { background: var(--deep); color: rgba(255,255,255,0.55); text-align: center; padding: 30px; font-size: 0.8em; margin-top: 50px; }
-  .footer .updated { font-family: 'SF Mono', 'Consolas', monospace; opacity: 0.6; font-size: 0.85em; margin-top: 6px; }
-
-
-  .photo { margin: -18px -22px 14px; border-radius: 10px 10px 0 0; overflow: hidden; position: relative; background: var(--sand); }
-  .photo img { width: 100%; height: 240px; object-fit: cover; display: block; }
-  .photo.solo { margin: 18px 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-  .photo.solo img { height: 260px; }
-  .photo figcaption { position: absolute; right: 8px; bottom: 7px; font-size: 10.5px; color: #fff; background: rgba(0,0,0,0.5); padding: 1px 8px; border-radius: 8px; line-height: 1.6; }
-  .photo figcaption a, .banner-credit a { color: #fff; text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,0.6); }
-  .stop-banner.has-photo { background-size: cover; background-position: center; min-height: 280px; display: flex; flex-direction: column; justify-content: flex-end; }
-  .stop-banner.has-photo p { text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
-  .banner-credit { position: absolute; right: 12px; bottom: 8px; font-size: 10.5px; opacity: 0.8; }
-  .credits { font-size: 0.8em; color: var(--slate); columns: 2; column-gap: 28px; }
-  .credits li { margin: 0 0 4px 16px; break-inside: avoid; }
-  @media (max-width: 640px) { .photo img { height: 200px; } .credits { columns: 1; } }
-
-  @media (max-width: 640px) {
-    .hero { padding: 54px 22px 42px; }
-    .hero h1 { font-size: 2.3em; }
-    .overview-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
-    .day-title { font-size: 1.35em; }
-    .booking-ref { grid-template-columns: 1fr; }
-    .travelers { grid-template-columns: 1fr 1fr; }
-    .stop-banner h2 { font-size: 1.8em; }
-    .timeline li { padding-left: 64px; }
-  }
-  @media print {
-    .nav { display: none; }
-    .hero, .stop-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .map-container { display: none; }
-    .photo img { height: 160px; }
-    .day { page-break-inside: avoid; }
-  }
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -240,12 +12,13 @@
   <h1>Azië 2027</h1>
   <div class="subtitle">Seoul &bull; Okinawa &bull; Singapore</div>
   <div class="dates">Maandag 5 tot zondag 18 juli 2027 &nbsp;&bull;&nbsp; 6 reizigers &nbsp;&bull;&nbsp; 11 nachten, 4 adressen</div>
-  <div class="status">Ontwerp: nog niets geboekt</div>
+  <div class="status">Ontwerp: nog niets geboekt &bull; hotels en activiteiten volgen de stemming</div>
 </div>
 
 <nav class="nav">
   <div class="container">
     <a href="#overzicht">Overzicht</a>
+    <a href="stemmen.html" style="background: var(--accent); border-color: var(--accent);">Stemmen</a>
     <a href="#seoul" class="seoul">Seoul</a>
     <a href="#okinawa" class="okinawa">Okinawa</a>
     <a href="#singapore" class="singapore">Singapore</a>
@@ -267,6 +40,11 @@
 </div>
 
 <div class="container">
+
+  <div class="vote-banner">
+    <span id="vote-banner-text"><strong>Dit reisplan volgt de stemmen.</strong></span>
+    <a class="btn" href="stemmen.html">Naar de stemming</a>
+  </div>
 
   <!-- ============ OVERZICHT ============ -->
   <div class="day" id="overzicht" style="padding-top: 40px;">
@@ -315,27 +93,11 @@
     </div>
 
     <div class="info-box">
-      <strong>Hoe deze planning in elkaar zit.</strong> De vluchten bepalen de data. Per stop is er &eacute;&eacute;n adres voor zes, met kamers naast elkaar. Op reisdagen staat er naast de verplaatsing hoogstens &eacute;&eacute;n activiteit. Boven 5 km nemen we het openbaar vervoer of de boot; een auto is nergens nodig. E&eacute;n uitzondering op de regel van minstens drie nachten: de nacht in Naha voor de vroege vlucht naar Singapore, omdat de eerste boot van Zamami te laat aankomt. De meeste activiteiten zijn gratis of goedkoop. Bij elke stop staat wat we bewust overslaan.
+      <strong>Hoe deze planning in elkaar zit.</strong> De vluchten, de data en de eilandbasis op Zamami liggen vast. Voor elk hotel en elk activiteitsmoment zijn er minstens drie opties; iedereen stemt, en de hoogst scorende keuze staat automatisch in dit plan. Per stop &eacute;&eacute;n adres voor zes. Op reisdagen staat er naast de verplaatsing hoogstens &eacute;&eacute;n activiteit. Boven 5 km nemen we het openbaar vervoer of de boot; een auto is nergens nodig. E&eacute;n uitzondering op de regel van minstens drie nachten: de nacht in Naha voor de vroege vlucht naar Singapore.
     </div>
 
     <div class="tablewrap">
-    <table class="list">
-      <tr><th>Datum</th><th>Waar</th><th>Hoofdmoment</th></tr>
-      <tr><td>ma 5/7</td><td>Brussel &rarr; Seoul</td><td>Nachtvlucht via M&uuml;nchen</td></tr>
-      <tr><td>di 6/7</td><td>Seoul</td><td>Aankomst 09:55, avond Gwangjang-markt</td></tr>
-      <tr><td>wo 7/7</td><td>Seoul</td><td>Gyeongbokgung, Bukchon, Secret Garden, Hongdae</td></tr>
-      <tr><td>do 8/7</td><td>Seoul</td><td>Inwangsan, Seochon, Seongsu, picknick aan de Han</td></tr>
-      <tr><td>vr 9/7</td><td>Seoul &rarr; Zamami</td><td>Vlucht 09:20, boot van 16:00</td></tr>
-      <tr><td>za 10/7</td><td>Zamami</td><td>Furuzamami Beach, uitkijkpunt Takatsukiyama</td></tr>
-      <tr><td>zo 11/7</td><td>Zamami</td><td>Kajak naar een onbewoond eiland, schildpadden aan Ama</td></tr>
-      <tr><td>ma 12/7</td><td>Aka en Geruma</td><td>Eilandhoppen met de dorpsboot</td></tr>
-      <tr><td>di 13/7</td><td>Zamami &rarr; Naha</td><td>Boot 10:00, Makishi-markt, kasteel Shuri</td></tr>
-      <tr><td>wo 14/7</td><td>Okinawa &rarr; Singapore</td><td>Vlucht 09:35, avond Gardens by the Bay</td></tr>
-      <tr><td>do 15/7</td><td>Singapore</td><td>Pulau Ubin op de fiets, Kampong Glam</td></tr>
-      <tr><td>vr 16/7</td><td>Singapore</td><td>Southern Ridges, Tiong Bahru, Chinatown, Spectra</td></tr>
-      <tr><td>za 17/7</td><td>Singapore &rarr; Brussel</td><td>Botanische tuin, Jewel, nachtvlucht 22:45</td></tr>
-      <tr><td>zo 18/7</td><td>Thuis</td><td>Aankomst Brussel 07:55</td></tr>
-    </table>
+    <table class="list" id="overview-rows"></table>
     </div>
   </div>
 
@@ -364,49 +126,34 @@
   <div class="stop-banner seoul has-photo" id="seoul" style="background-image: linear-gradient(120deg, rgba(15,22,35,0.82), rgba(15,22,35,0.35)), url('https://commons.wikimedia.org/wiki/Special:FilePath/Seoul_City_Wall_and_Downtown_Seoul_from_Inwangsan_in_2023.jpg?width=1280');">
     <div class="kicker">Stop 1 &bull; 3 nachten &bull; di 6 tot vr 9 juli</div>
     <h2>Seoul</h2>
-    <p>Basis in Jongno, tegenover het Gyeongbokgung-paleis. Alles met de metro: lijn 3 (Anguk) en lijn 5 (Gwanghwamun) liggen op een paar minuten wandelen. Begin juli is het moessonseizoen (jangma): reken op warme, vochtige dagen met buien. Daarom staat er een regenplan bij.</p>
-    <div class="banner-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Seoul_City_Wall_and_Downtown_Seoul_from_Inwangsan_in_2023.jpg" target="_blank">Wikimedia Commons</a></div>
+    <p>Alles met de metro, met een T-money-kaart per persoon. Begin juli is het moessonseizoen (jangma): reken op warme, vochtige dagen met buien. Daarom staan er bij de stemming ook regenbestendige keuzes.</p>
+    <div class="banner-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Seoul_City_Wall_and_Downtown_Seoul_from_Inwangsan_in_2023.jpg" target="_blank">Seoul Tourism Organization, CC0</a></div>
   </div>
 
   <h3>Verblijf</h3>
-  <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg?width=960" alt="Jogyesa-tempel naast het hotel" loading="lazy"><figcaption>Jogyesa, naast het hotel &bull; Foto: <a href="https://commons.wikimedia.org/wiki/File:Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg" target="_blank">Richard Mortel</a></figcaption></figure>
-    <div class="place-type">Appartementhotel &bull; 3 nachten &bull; voorstel</div>
-    <div class="place-name"><a href="https://www.discoverasr.com/en/somerset-serviced-residence/korea-south/somerset-palace-seoul" target="_blank">Somerset Palace Seoul</a></div>
-    <div class="place-address"><a href="https://maps.google.com/?q=Somerset+Palace+Seoul,+7+Yulgok-ro+2-gil,+Jongno-gu,+Seoul" target="_blank">7 Yulgok-ro 2-gil, Jongno-gu, Seoul 03143</a> &nbsp;&bull;&nbsp; +82 2 6730 8888</div>
-    <div class="place-desc">Ascott-appartementen met keuken, wasmachine en droogkast, plus een buitenzwembad op het dak in de zomer. Twee units nemen: een <strong>2-Bedroom Executive</strong> (80 m&sup2;, tot 4 personen) voor de vier jongeren en een <strong>Deluxe Room Twin</strong> voor Pascal en Anneleen. Vraag beide op dezelfde verdieping. De paleizen, Bukchon, Insadong en Jogyesa liggen op wandelafstand.</div>
-    <div class="place-meta"><span class="pill">check-in 15:00</span><span class="pill">bagage vooraf afgeven: vragen</span><span class="pill">vanaf ca. $188/nacht voor 2 (Expedia, dec. 2026)</span></div>
-  </div>
-  <div class="map-container"><iframe src="https://www.google.com/maps?q=Somerset+Palace+Seoul,+7+Yulgok-ro+2-gil,+Jongno-gu,+Seoul&output=embed" loading="lazy" allowfullscreen=""></iframe></div>
+  <div data-slot="seoul-hotel"></div>
 
   <!-- DAG 2 -->
   <div class="day">
     <div class="day-header">
       <div class="day-number seoul">2</div>
       <div>
-        <div class="day-title">Aankomst en een avond op de markt</div>
+        <div class="day-title">Aankomst, dan <span data-day-title="s-di-avond"></span></div>
         <div class="day-date">Dinsdag 6 juli 2027 &bull; reisdag</div>
       </div>
     </div>
     <div class="transport">
       <div class="transport-label">Incheon (T1) &rarr; hotel</div>
-      <div class="transport-route">AREX (all-stop) tot Gongdeok &rarr; metrolijn 5 tot Gwanghwamun</div>
-      <div class="transport-details">Ongeveer 75 minuten deur tot deur. Lufthansa komt aan in Terminal 1. Betaal met een T-money-kaart of de Climate Card uit de automaat in de aankomsthal. Met zes koffers kan ook een jumbotaxi (busje) aan de taxistandplaats, maar de trein is prima.</div>
+      <div class="transport-route">AREX naar Seoul Station of Gongdeok, dan de metro</div>
+      <div class="transport-details">Ongeveer 60 tot 75 minuten deur tot deur. Lufthansa komt aan in Terminal 1. Betaal met een T-money-kaart of de Climate Card uit de automaat in de aankomsthal. Met zes koffers kan ook een jumbotaxi (busje) aan de taxistandplaats.</div>
     </div>
     <ul class="timeline">
       <li><span class="t">09:55</span>Landing Incheon, paspoortcontrole, bagage.</li>
-      <li><span class="t">12:30</span>Bagage afgeven in het hotel, lunch in de buurt van Gwanghwamun.</li>
+      <li><span class="t">12:30</span>Bagage afgeven in het hotel, lunch in de buurt.</li>
       <li><span class="t">15:00</span>Inchecken, douchen, slapen tot de jetlag zakt.</li>
-      <li><span class="t">18:30</span>Wandeling langs de <strong>Cheonggyecheon</strong> (de beek in het centrum) naar de markt.</li>
+      <li><span class="t">18:30</span>De enige activiteit van vandaag:</li>
     </ul>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gwangjang_Market%2C_Seoul_02.jpg?width=960" alt="Gwangjang-markt" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Gwangjang_Market%2C_Seoul_02.jpg" target="_blank">Bgag</a></figcaption></figure>
-      <div class="place-type">Avondeten &bull; de enige activiteit vandaag</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Gwangjang+Market+Seoul" target="_blank">Gwangjang-markt</a></div>
-      <div class="place-address">88 Changgyeonggung-ro, Jongno-gu &nbsp;&bull;&nbsp; metro Jongno 5-ga (lijn 1) of 25 min wandelen</div>
-      <div class="place-desc">De oudste overdekte markt van Seoul. Ga aan de toog zitten bij een kraam: <em>bindaetteok</em> (mungbonenpannenkoek), <em>mayak gimbap</em>, <em>tteokbokki</em>, en voor de durvers <em>yukhoe</em> (rauw rundvlees). Kies kraampjes met prijzen op het bord; er zijn klachten over toeristenprijzen bij een paar stands.</div>
-      <div class="place-meta"><span class="pill free">goedkoop</span></div>
-    </div>
+    <div data-slot="s-di-avond"></div>
   </div>
 
   <!-- DAG 3 -->
@@ -414,39 +161,13 @@
     <div class="day-header">
       <div class="day-number seoul">3</div>
       <div>
-        <div class="day-title">Paleizen, hanok-straatjes en Hongdae</div>
+        <div class="day-title" data-day-title="s-wo-ochtend,s-wo-middag,s-wo-avond"></div>
         <div class="day-date">Woensdag 7 juli 2027</div>
       </div>
     </div>
-    <div class="warn"><div class="tip-label">Let op</div>Gyeongbokgung is dinsdag dicht, daarom staat het vandaag. In Bukchon mogen toeristen alleen tussen 10:00 en 17:00 in de rode zone; daarbuiten is de boete &#8361;100.000.</div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg?width=960" alt="Troonzaal Geunjeongjeon in Gyeongbokgung" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg" target="_blank">Basile Morin</a></figcaption></figure>
-      <div class="place-type">Ochtend &bull; 09:00</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Gyeongbokgung+Palace" target="_blank">Gyeongbokgung</a></div>
-      <div class="place-address">2 minuten van het hotel</div>
-      <div class="place-desc">Het grootste paleis, open vanaf 09:00. Ga vroeg, voor de hitte en de groepen. De wisseling van de wacht aan de Gwanghwamun-poort is om 10:00. Wie een hanbok huurt, komt gratis binnen.</div>
-      <div class="place-meta"><span class="pill">&#8361;3.000 pp</span></div>
-    </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bukchon_Hanok_Village_01.jpg?width=960" alt="Hanok-huizen in Bukchon" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Bukchon_Hanok_Village_01.jpg" target="_blank">Bgag</a></figcaption></figure>
-      <div class="place-type">Late ochtend &bull; 10:30</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Bukchon-ro+11-gil+Seoul" target="_blank">Bukchon en Samcheong-dong</a></div>
-      <div class="place-desc">Wandel via Samcheong-dong omhoog door de hanok-straatjes. Rustig en stil blijven: hier wonen mensen. Lunch daarna in <strong>Ikseon-dong</strong>, een klein netwerk van hanok-steegjes met eethuisjes, minder druk dan Insadong.</div>
-    </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Changdeokgung%2C_Seoul_-_Changdeokgung3136.jpg?width=960" alt="Buyongji-vijver in de Secret Garden" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Changdeokgung%2C_Seoul_-_Changdeokgung3136.jpg" target="_blank">lumoplank</a></figcaption></figure>
-      <div class="place-type">Namiddag &bull; Engelse rondleiding 14:30</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Changdeokgung+Palace" target="_blank">Changdeokgung en de Secret Garden (Huwon)</a></div>
-      <div class="place-address">metro Anguk (lijn 3), uitgang 3</div>
-      <div class="place-desc">Het mooiste paleis van de vijf, met de koninklijke tuin erachter. De tuin kan alleen met een rondleiding van 90 minuten, met beperkte plaatsen; de Engelse sessies raken snel volzet. Boek via de offici&euml;le paleissite (royal.khs.go.kr). Stevige schoenen: het is heuvelachtig. Te warm of volzet? Sla de tuin over en ga terug naar het hotelzwembad.</div>
-      <div class="place-meta"><span class="pill book">reserveren</span><span class="pill">paleis &#8361;3.000 + tuin &#8361;5.000 pp (2026)</span></div>
-    </div>
-    <div class="place">
-      <div class="place-type">Avond</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Gyeongui+Line+Forest+Park+Yeonnam-dong" target="_blank">Hongdae en Yeonnam-dong</a></div>
-      <div class="place-address">metro Hongik Univ. (lijn 2, AREX)</div>
-      <div class="place-desc">De studentenwijk: straatmuzikanten, kleine winkels, fotobooths. Wandel door het Gyeongui Line Forest Park naar Yeonnam-dong. Eet Koreaanse BBQ (<em>samgyeopsal</em>) op een plek waar je zelf grilt; voor zes personen is een tafel meestal snel geregeld. Terug met lijn 2 en 5, of twee taxi&rsquo;s.</div>
-    </div>
+    <div data-slot="s-wo-ochtend"></div>
+    <div data-slot="s-wo-middag"></div>
+    <div data-slot="s-wo-avond"></div>
   </div>
 
   <!-- DAG 4 -->
@@ -454,44 +175,17 @@
     <div class="day-header">
       <div class="day-number seoul">4</div>
       <div>
-        <div class="day-title">Over de stadsmuur en picknick aan de Han</div>
+        <div class="day-title" data-day-title="s-do-ochtend,s-do-middag,s-do-avond"></div>
         <div class="day-date">Donderdag 8 juli 2027</div>
       </div>
     </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Seoul_Wall_with_the_N_Seoul_Tower_in_the_Background.jpg?width=960" alt="Stadsmuur op Inwangsan" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Seoul_Wall_with_the_N_Seoul_Tower_in_the_Background.jpg" target="_blank">Ethan Doyle White</a></figcaption></figure>
-      <div class="place-type">Vroege ochtend &bull; 07:30</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Inwangsan+Mountain+Seoul" target="_blank">Inwangsan en de oude stadsmuur</a></div>
-      <div class="place-address">start aan Sajik-park, 15 min wandelen of metro Gyeongbokgung (lijn 3)</div>
-      <div class="place-desc">Een korte bergwandeling (338 m) langs de middeleeuwse stadsmuur, met uitzicht over het paleis en de stad. Ongeveer 2 uur heen en terug. Gratis, en het beste uitzicht van Seoul zonder het ticket van de N Seoul Tower. Vroeg vertrekken voor de hitte, water meenemen. Bij regen: overslaan.</div>
-      <div class="place-meta"><span class="pill free">gratis</span></div>
-    </div>
-    <div class="place">
-      <div class="place-type">Lunch</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Tongin+Market+Seoul" target="_blank">Tongin-markt in Seochon</a></div>
-      <div class="place-desc">Aan de voet van de berg. Bij het <em>dosirak</em>-caf&eacute; koop je houten munten en stel je bij de kraampjes je eigen lunchbox samen. Lokaal, goedkoop en leuk met zes. Daarna even slenteren door de straatjes van Seochon.</div>
-      <div class="place-meta"><span class="pill free">goedkoop</span><span class="pill">openingsdagen nakijken</span></div>
-    </div>
-    <div class="place">
-      <div class="place-type">Namiddag</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Seongsu-dong+Seoul" target="_blank">Seongsu-dong</a></div>
-      <div class="place-address">metro Seongsu (lijn 2)</div>
-      <div class="place-desc">Oude fabrieken en schoenmakerijen, nu caf&eacute;s, pop-upwinkels van Koreaanse merken en conceptstores. Vooral iets voor de jongeren. Wie wil rusten, gaat terug naar het dakzwembad.</div>
-    </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Typical_evening_in_Han_river_park_Seoul.jpg?width=960" alt="Zomeravond in een Hangang-park" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Typical_evening_in_Han_river_park_Seoul.jpg" target="_blank">Wikimedia Commons</a></figcaption></figure>
-      <div class="place-type">Avond</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Yeouido+Hangang+Park" target="_blank">Yeouido Hangang Park: <em>chimaek</em> aan de rivier</a></div>
-      <div class="place-address">metro Yeouinaru (lijn 5, rechtstreeks vanaf Gwanghwamun)</div>
-      <div class="place-desc">Doen wat Seoulieten op een zomeravond doen: gefrituurde kip en bier (<em>chi</em>-ken + <em>maek</em>-ju) op een matje aan de Han. Kip en ramyeon koop je in de convenience stores in het park. Zonsondergang rond 19:55. Niet te laat: vrijdag vertrekken we om 06:00.</div>
-      <div class="place-meta"><span class="pill free">goedkoop</span></div>
-    </div>
-    <div class="info-box"><strong>Regenplan Seoul.</strong> Bij een moessondag: <a href="https://maps.google.com/?q=National+Museum+of+Korea" target="_blank">National Museum of Korea</a> (gratis, metro Ichon, lijn 4), de Starfield-bibliotheek in COEX (gratis, metro Samseong), of een namiddag in een <em>jjimjilbang</em> (Koreaans badhuis, ca. &#8361;15.000 pp). De wandeling op Inwangsan schuift dan naar vrijdagochtend of valt weg.</div>
-    <div class="skip"><strong>Bewust overgeslagen in Seoul</strong>
+    <div data-slot="s-do-ochtend"></div>
+    <div data-slot="s-do-middag"></div>
+    <div data-slot="s-do-avond"></div>
+    <div class="info-box"><strong>Regenplan Seoul.</strong> Bij een moessondag ruilen we een buitenactiviteit voor een van de regenbestendige opties uit de stemming: het National Museum of Korea, de Starfield-bibliotheek of een badhuis (jjimjilbang).</div>
+    <div class="skip"><strong>Bewust niet in de stemming</strong>
       <ul>
-        <li>N Seoul Tower en Lotte World Tower (Seoul Sky): betalende uitzichten, Inwangsan is gratis en mooier.</li>
         <li>DMZ-bustours: een hele dag op de bus voor veel geld; past niet in drie dagen.</li>
-        <li>Myeongdong-winkelstraat: vooral cosmetica en ketens, Seongsu en Hongdae zijn leuker.</li>
       </ul>
     </div>
   </div>
@@ -506,7 +200,7 @@
       </div>
     </div>
     <ul class="timeline">
-      <li><span class="t">06:00</span>Uitchecken. Metro lijn 5 naar Gongdeok, AREX naar Incheon <strong>Terminal 2</strong> (Korean Air). Ontbijt op de luchthaven.</li>
+      <li><span class="t">06:00</span>Uitchecken. Metro naar Seoul Station of Gongdeok, AREX naar Incheon <strong>Terminal 2</strong> (Korean Air). Ontbijt op de luchthaven.</li>
       <li><span class="t">07:20</span>Inchecken voor de vlucht van 09:20.</li>
     </ul>
     <div class="transport">
@@ -519,7 +213,7 @@
       <div class="transport-route">Twee taxi&rsquo;s naar Tomari-haven (Tomarin), ca. 15 min</div>
       <div class="transport-details">Ongeveer &yen;1.500 per taxi. Alternatief: monorail (Yui Rail) tot Miebashi en 10 minuten wandelen, maar met koffers is de taxi makkelijker. Lunch en wat boodschappen in de buurt van de haven; bagage kan mee in de terminal.</div>
     </div>
-    <figure class="photo solo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Queen_Zamami_202407.jpg?width=960" alt="De snelle boot Queen Zamami" loading="lazy"><figcaption>de Queen Zamami &bull; Foto: <a href="https://commons.wikimedia.org/wiki/File:Queen_Zamami_202407.jpg" target="_blank">Wikimedia Commons</a></figcaption></figure>
+    <figure class="photo solo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Queen_Zamami_202407.jpg?width=960" alt="De snelle boot Queen Zamami" loading="lazy"><figcaption>de Queen Zamami &bull; Foto: <a href="https://commons.wikimedia.org/wiki/File:Queen_Zamami_202407.jpg" target="_blank">Kugel, CC BY-SA 4.0</a></figcaption></figure>
     <div class="transport">
       <div class="transport-label">Boot &bull; reserveren</div>
       <div class="transport-route">Queen Zamami 16:00 Tomari (noordpier) &rarr; Aka &rarr; Zamami 17:10</div>
@@ -531,7 +225,7 @@
     <div class="place">
       <div class="place-type">Avond</div>
       <div class="place-name">Aankomen in het dorp</div>
-      <div class="place-desc">Het hotel ligt op een minuut van de pier, dus de koffers rollen we erheen. Inchecken kan tot 18:30. Daarna avondeten in een van de eethuisjes in het dorp. Vroeg slapen na een lange dag.</div>
+      <div class="place-desc">Naar <strong data-hotel-name="zamami-hotel"></strong>. De boot komt om 17:10 aan; verwittig het hotel, want inchecken kan meestal maar tot 18:00 of 18:30. Daarna avondeten in een van de eethuisjes in het dorp. Vroeg slapen na een lange dag.</div>
     </div>
   </div>
 
@@ -540,20 +234,12 @@
     <div class="kicker">Stop 2 &bull; 4 nachten Zamami + 1 nacht Naha &bull; vr 9 tot wo 14 juli</div>
     <h2>Zamami, Kerama-eilanden</h2>
     <p>Een klein eiland in het Keramashoto National Park, 50 minuten varen van Naha. Witte stranden, koraal vlak bij de kust, zeeschildpadden en onbewoonde eilandjes rondom. Geen auto nodig: alles gaat te voet, met de fiets, het dorpsbusje of de boot. De laatste nacht slapen we in Naha, omdat de eerste boot pas om 11:10 aankomt en de vlucht naar Singapore om 09:35 vertrekt.</p>
-    <div class="banner-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:JAP_Zamami_Furuzamami_Beach.jpg" target="_blank">Grueslayer</a></div>
+    <div class="banner-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:JAP_Zamami_Furuzamami_Beach.jpg" target="_blank">Grueslayer, CC BY-SA 4.0</a></div>
   </div>
 
   <h3>Verblijf op Zamami</h3>
-  <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Zamamijima.jpg?width=960" alt="Haven van Zamami vanaf de heuvel" loading="lazy"><figcaption>de haven, het hotel ligt aan de pier &bull; Foto: <a href="https://commons.wikimedia.org/wiki/File:Zamamijima.jpg" target="_blank">Si-take</a></figcaption></figure>
-    <div class="place-type">Hotel &bull; 4 nachten &bull; voorstel</div>
-    <div class="place-name"><a href="https://maps.google.com/?q=Oceana+Portvillage+Zamami" target="_blank">Oceana Portvillage Zamami</a></div>
-    <div class="place-address"><a href="https://maps.google.com/?q=Oceana+Portvillage+Zamami,+32+Aza+Zamami" target="_blank">32 Aza Zamami, Zamami-son, Okinawa 901-3402</a></div>
-    <div class="place-desc">Klein hotel (34 kamers) op een minuut van de pier en 10 minuten wandelen van Furuzamami Beach. Gratis fietsen, wasmachines, een terras; gasten roemen het personeel. Vraag drie kamers (ouders, jongens, meisjes); lukt dat niet, dan twee kamers met elk drie eenpersoonsbedden. Geen keuken, maar wel een microgolfoven, en het dorp heeft eethuisjes en drie kleine supermarkten.</div>
-    <div class="place-meta"><span class="pill">check-in 14:00&ndash;18:30</span><span class="pill">check-out 10:00</span><span class="pill">score 9,2 (Hotels.com)</span><span class="pill">reserve: Yenn&rsquo;s Marina Inn (condo&rsquo;s met keuken)</span></div>
-  </div>
-  <div class="map-container"><iframe src="https://www.google.com/maps?q=Zamami+Port,+Okinawa&output=embed" loading="lazy" allowfullscreen=""></iframe></div>
-  <div class="info-box"><strong>Op het eiland.</strong> Het dorpsbusje rijdt van de haven naar Furuzamami en Ama Beach, &yen;300 pp per rit (cash). Fietsen huren kan in het dorp, en goedkoper aan Ama Beach. Het eiland is heuvelachtig: voor de uitkijkpunten zijn elektrische fietsen of scooters het handigst. Er is een postkantoor met geldautomaat. Taxi&rsquo;s zijn er niet.</div>
+  <div data-slot="zamami-hotel"></div>
+  <div class="info-box"><strong>Op het eiland.</strong> Het dorpsbusje rijdt van de haven naar Furuzamami en Ama Beach, &yen;300 pp per rit (cash). Fietsen huren kan in het dorp, en goedkoper aan Ama Beach. Het eiland is heuvelachtig: voor de uitkijkpunten zijn elektrische fietsen het handigst. Er is een postkantoor met geldautomaat. Taxi&rsquo;s zijn er niet.</div>
   <div class="warn"><div class="tip-label">Veilig in het water</div>Zwem en snorkel aan de bewaakte stranden (Furuzamami en Ama hebben redders). In de zomer zitten er soms kwallen; volg de vlaggen en de aanwijzingen van de redders. Schildpadden nooit aanraken of achtervolgen. Rond de onbewoonde eilandjes kan sterke stroming staan: daar alleen met een gids of reddingsvest.</div>
 
   <!-- DAG 6 -->
@@ -561,25 +247,12 @@
     <div class="day-header">
       <div class="day-number okinawa">6</div>
       <div>
-        <div class="day-title">Furuzamami Beach en zonsondergang boven het eiland</div>
+        <div class="day-title" data-day-title="z-za-dag,z-za-avond"></div>
         <div class="day-date">Zaterdag 10 juli 2027</div>
       </div>
     </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Furuzamami_beach_Okinawa_Zamami.jpg?width=960" alt="Furuzamami Beach" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Furuzamami_beach_Okinawa_Zamami.jpg" target="_blank">Hashi photo</a></figcaption></figure>
-      <div class="place-type">De hele dag</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Furuzamami+Beach" target="_blank">Furuzamami Beach</a></div>
-      <div class="place-address">dorpsbusje of 20 minuten wandelen over de heuvel</div>
-      <div class="place-desc">Het bekendste strand van de Kerama&rsquo;s: fijn wit zand en koraal dat al begint op een paar meter van de kant. Snorkelset, parasol en ligstoelen huur je aan het strandhuis. Ga vroeg, voor de dagjesmensen met de boot van 09:50 aankomen. Lunch aan het strandkraam of terug in het dorp.</div>
-      <div class="place-meta"><span class="pill free">strand gratis</span><span class="pill">bus &yen;300 pp</span></div>
-    </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Takatuki_View_in_Zamami_Island_Okinawa001.jpg?width=960" alt="Uitzicht vanaf Takatsukiyama" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Takatuki_View_in_Zamami_Island_Okinawa001.jpg" target="_blank">Wikimedia Commons</a></figcaption></figure>
-      <div class="place-type">Vroege avond</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Takatsukiyama+Observatory+Zamami" target="_blank">Wandelpad naar Takatsukiyama</a></div>
-      <div class="place-desc">Een lus van 3 km (ongeveer 45 minuten) vanaf het toeristenkantoor aan de haven, door subtropisch bos naar twee uitkijkpunten boven het dorp, met zicht op de eilanden en het &ldquo;Kerama-blauw&rdquo;. Steil, maar kort. Ga rond 18:30 voor het avondlicht.</div>
-      <div class="place-meta"><span class="pill free">gratis</span></div>
-    </div>
+    <div data-slot="z-za-dag"></div>
+    <div data-slot="z-za-avond"></div>
   </div>
 
   <!-- DAG 7 -->
@@ -587,25 +260,11 @@
     <div class="day-header">
       <div class="day-number okinawa">7</div>
       <div>
-        <div class="day-title">Met de kajak naar een onbewoond eiland, schildpadden aan Ama</div>
+        <div class="day-title" data-day-title="z-zo"></div>
         <div class="day-date">Zondag 11 juli 2027</div>
       </div>
     </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sea_kayaking_Zamami_Okinawa.jpg?width=960" alt="Zeekajak bij Zamami" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Sea_kayaking_Zamami_Okinawa.jpg" target="_blank">Wikimedia Commons</a></figcaption></figure>
-      <div class="place-type">Ochtend &bull; halve dag met gids &bull; reserveren</div>
-      <div class="place-name">Kajak- en snorkeltocht naar Gahi of Agenashiku</div>
-      <div class="place-desc">Met een gids peddel je naar een van de onbewoonde eilandjes tussen Zamami en Aka: helemaal wit zand, geen voorzieningen, en snorkelen boven het koraal. Duur 2 tot 3 uur, vertrek meestal om 10:00 of 13:00, beginners welkom. De lokale winkels halen je op aan het hotel of de haven. Kies een tocht waarbij snorkelen inbegrepen is.</div>
-      <div class="place-meta"><span class="pill book">reserveren</span><span class="pill">ca. &yen;8.000&ndash;9.000 pp (prijzen 2026)</span></div>
-    </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ama_beach_in_Zamami_Island.jpg?width=960" alt="Ama Beach" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Ama_beach_in_Zamami_Island.jpg" target="_blank">Hashi photo</a></figcaption></figure>
-      <div class="place-type">Namiddag</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Ama+Beach+Zamami" target="_blank">Ama Beach</a></div>
-      <div class="place-address">15 minuten wandelen of dorpsbusje</div>
-      <div class="place-desc">Een rustige baai waar zeeschildpadden grazen in het zeegras, vaak op een paar meter van de zwemmers. Het water is ondiep, dus ga bij hoogtij. Bewaakt strand. Zonsondergang aan dezelfde kust.</div>
-      <div class="place-meta"><span class="pill free">gratis</span></div>
-    </div>
+    <div data-slot="z-zo"></div>
   </div>
 
   <!-- DAG 8 -->
@@ -613,23 +272,11 @@
     <div class="day-header">
       <div class="day-number okinawa">8</div>
       <div>
-        <div class="day-title">Eilandhoppen: Aka, Geruma en Fukaji</div>
-        <div class="day-date">Maandag 12 juli 2027</div>
+        <div class="day-title" data-day-title="z-ma"></div>
+        <div class="day-date">Maandag 12 juli 2027 &bull; ook de schuifdag als de zee onrustig is</div>
       </div>
     </div>
-    <div class="transport">
-      <div class="transport-label">Dorpsboot</div>
-      <div class="transport-route">Zamami 11:45 &rarr; Aka 12:00 &nbsp;&bull;&nbsp; terug Aka 15:30 of 17:45</div>
-      <div class="transport-details">Het kleine bootje tussen de eilanden vaart vier keer per dag heen en terug, &yen;300 pp per rit (uren van een gepubliceerd voorbeelduurrooster, ter plaatse nakijken). Er is ook een vroege afvaart om 07:45 voor wie de ochtend op Aka wil.</div>
-    </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aka_Beach_And_Aka_Village_2010_%287788%29.JPG?width=960" alt="Strand en dorp van Aka" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Aka_Beach_And_Aka_Village_2010_%287788%29.JPG" target="_blank">Wikimedia Commons</a></figcaption></figure>
-      <div class="place-type">Overdag</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Nishibama+Beach+Aka" target="_blank">Aka-eiland en Nishibama Beach</a></div>
-      <div class="place-desc">Aka is nog kleiner en stiller dan Zamami. Wandel over de bruggen naar Geruma en Fukaji, met uitzicht op het turkooizen water eronder, en zwem en snorkel aan Nishibama Beach. Op Aka leven ook de kleine Kerama-herten. Lunch in het dorp bij de haven.</div>
-      <div class="place-meta"><span class="pill free">goedkoop</span></div>
-    </div>
-    <div class="info-box"><strong>Of gewoon niets doen.</strong> Dit is de dag om te schuiven. Is de zee onrustig, dan wordt het een stranddag aan Furuzamami. Wie nog meer wil: een bootsnorkeltocht naar de koraalplekken die je vanaf het strand niet bereikt.</div>
+    <div data-slot="z-ma"></div>
   </div>
 
   <!-- DAG 9 -->
@@ -637,35 +284,22 @@
     <div class="day-header">
       <div class="day-number okinawa">9</div>
       <div>
-        <div class="day-title">Terug naar Naha: kasteel Shuri en de markt</div>
+        <div class="day-title">Terug naar Naha: <span data-day-title="n-di-middag"></span></div>
         <div class="day-date">Dinsdag 13 juli 2027 &bull; reisdag</div>
       </div>
     </div>
     <div class="transport">
       <div class="transport-label">Boot terug</div>
       <div class="transport-route">Queen Zamami 10:00 Zamami &rarr; Tomari 11:10</div>
-      <div class="transport-details">Uitchecken om 10:00 en de pier ligt naast het hotel. Daarna twee taxi&rsquo;s naar het hotel in Naha (ca. 10 min) om de koffers af te zetten.</div>
+      <div class="transport-details">Uitchecken om 10:00 en naar de pier. Daarna twee taxi&rsquo;s naar het hotel in Naha om de koffers af te zetten.</div>
     </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Naha_Shuri_Castle50s3s4500.jpg?width=960" alt="Kasteel Shuri" loading="lazy"><figcaption>foto van voor de brand van 2019 &bull; Foto: <a href="https://commons.wikimedia.org/wiki/File:Naha_Shuri_Castle50s3s4500.jpg" target="_blank">663highland</a></figcaption></figure>
-      <div class="place-type">Namiddag &bull; de activiteit van vandaag</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Makishi+Public+Market+Naha" target="_blank">Makishi Public Market</a> en <a href="https://maps.google.com/?q=Shurijo+Castle" target="_blank">kasteel Shuri</a></div>
-      <div class="place-address">alles met de monorail (Yui Rail): Makishi en Shuri liggen op dezelfde lijn als het hotel</div>
-      <div class="place-desc">Lunch op de Makishi-markt: beneden kies je vis en schaaldieren, boven bereidt een restaurant ze voor een vast bedrag. Daarna met de monorail naar Shuri, het koninklijk paleis van het Ryukyu-rijk. De rode hoofdhal (Seiden) brandde af in 2019 en is sinds 23 november 2026 weer open; we zijn er in het eerste jaar na de heropening.</div>
-    </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Naha_Okinawa_Japan_Monorail-01.jpg?width=960" alt="Yui Rail-monorail in Naha" loading="lazy"><figcaption>de monorail, het hotel ligt aan station Tsubogawa &bull; Foto: <a href="https://commons.wikimedia.org/wiki/File:Naha_Okinawa_Japan_Monorail-01.jpg" target="_blank">Uwe Aranas</a></figcaption></figure>
-      <div class="place-type">Overnachting &bull; 1 nacht</div>
-      <div class="place-name"><a href="https://all.accor.com/hotel/8725/index.en.shtml" target="_blank">Mercure Okinawa Naha</a></div>
-      <div class="place-address"><a href="https://maps.google.com/?q=26.205548,127.679079" target="_blank">3-3-19 Tsubogawa, Naha 900-0025</a> (GPS van Accor: 26.205548, 127.679079) &nbsp;&bull;&nbsp; +81 98 855 7111</div>
-      <div class="place-desc">Accor-hotel (ALL-punten) naast monorailstation Tsubogawa, 6 tot 7 minuten van de luchthaven. Drie kamers. Woensdagochtend nemen we de monorail; geen vroege taxi nodig.</div>
-      <div class="place-meta"><span class="pill">score 4,5 (ALL)</span></div>
-    </div>
+    <div data-slot="n-di-middag"></div>
+    <h3>Overnachting in Naha</h3>
+    <div data-slot="naha-hotel"></div>
     <div class="warn"><div class="tip-label">Weer en boten</div>Bij hoge golven of een tyfoon kan de boot uitvallen. Volg vanaf het weekend de voorspelling. Ziet dinsdag er slecht uit, neem dan maandag de boot van 17:20 terug en boek een extra nacht in Naha. Kies daarom voor het hotel op Zamami en in Naha een annuleerbaar tarief.</div>
-    <div class="skip"><strong>Bewust overgeslagen op Okinawa</strong>
+    <div class="skip"><strong>Bewust niet in de stemming</strong>
       <ul>
         <li>Het Churaumi-aquarium en het noorden van het hoofdeiland: twee uur rijden per richting; op Zamami zwemmen we zelf tussen de vissen.</li>
-        <li>De Kokusai-dori als winkelstraat: vooral souvenirs; de Makishi-markt is het echte Naha.</li>
         <li>Dagtrips per boot naar de Kerama&rsquo;s en tours naar de Blauwe Grot van Kaap Maeda: druk en duur, en wij logeren er gewoon.</li>
         <li>Een huurauto: niet nodig, dus ook geen internationaal rijbewijs.</li>
       </ul>
@@ -683,8 +317,8 @@
     </div>
     <div class="transport">
       <div class="transport-label">Naar de luchthaven</div>
-      <div class="transport-route">07:00 monorail Tsubogawa &rarr; Naha Airport, 6 tot 7 min</div>
-      <div class="transport-details">Om 07:15 aan de internationale terminal, ruim op tijd. Ontbijt op de luchthaven.</div>
+      <div class="transport-route">Monorail naar Naha Airport, rond 07:00</div>
+      <div class="transport-details">6 tot 16 minuten, afhankelijk van het hotel. Om 07:15 aan de internationale terminal, ruim op tijd. Ontbijt op de luchthaven.</div>
     </div>
     <div class="transport">
       <div class="transport-label">Vlucht 3 &bull; als eerste boeken</div>
@@ -693,8 +327,8 @@
     </div>
     <div class="transport">
       <div class="transport-label">Changi &rarr; hotel</div>
-      <div class="transport-route">MRT: Changi Airport &rarr; Tanah Merah &rarr; Bugis, ca. 45 min</div>
-      <div class="transport-details">Contactloos betalen met een Visa- of Mastercard aan de poortjes werkt, elk een eigen kaart of telefoon. Met koffers kunnen ook twee Grab-wagens.</div>
+      <div class="transport-route">MRT of twee Grab-wagens naar <span data-hotel-name="singapore-hotel"></span></div>
+      <div class="transport-details">Contactloos betalen met een Visa- of Mastercard aan de MRT-poortjes werkt, elk een eigen kaart of telefoon. Met koffers zijn twee Grabs het makkelijkst.</div>
     </div>
   </div>
 
@@ -702,38 +336,23 @@
   <div class="stop-banner singapore has-photo" id="singapore" style="background-image: linear-gradient(120deg, rgba(15,22,35,0.82), rgba(15,22,35,0.35)), url('https://commons.wikimedia.org/wiki/Special:FilePath/Singapore_Gardens_by_the_Bay_viewed_from_Marina_Bay_Sands_bei_Nacht_04.jpg?width=1280');">
     <div class="kicker">Stop 3 &bull; 3 nachten &bull; wo 14 tot za 17 juli</div>
     <h2>Singapore</h2>
-    <p>Basis in Bugis, tussen Kampong Glam, Little India en het centrum. Twee MRT-lijnen op wandelafstand. Rond 31&deg;C met korte, harde buien in de namiddag: plan buitenactiviteiten in de ochtend en na zonsondergang, en hou de middag voor de airco, het zwembad of een hawker centre.</p>
-    <div class="banner-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Singapore_Gardens_by_the_Bay_viewed_from_Marina_Bay_Sands_bei_Nacht_04.jpg" target="_blank">Zairon</a></div>
+    <p>Rond 31&deg;C met korte, harde buien in de namiddag: plan buitenactiviteiten in de ochtend en na zonsondergang, en hou de middag voor de airco, het zwembad of een hawker centre.</p>
+    <div class="banner-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Singapore_Gardens_by_the_Bay_viewed_from_Marina_Bay_Sands_bei_Nacht_04.jpg" target="_blank">Zairon, CC BY-SA 4.0</a></div>
   </div>
 
   <h3>Verblijf</h3>
-  <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hotel_Mercure%2C_Middle_Road%2C_Singapur%2C_2023-08-16%2C_DD_04.jpg?width=960" alt="Mercure Singapore Bugis" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Hotel_Mercure%2C_Middle_Road%2C_Singapur%2C_2023-08-16%2C_DD_04.jpg" target="_blank">Diego Delso</a></figcaption></figure>
-    <div class="place-type">Hotel &bull; 3 nachten &bull; voorstel</div>
-    <div class="place-name"><a href="https://all.accor.com/hotel/A0D7/index.en.shtml" target="_blank">Mercure Singapore Bugis</a></div>
-    <div class="place-address"><a href="https://maps.google.com/?q=1.299523,103.853104" target="_blank">122 Middle Road, Singapore 188973</a> (GPS van Accor: 1.299523, 103.853104)</div>
-    <div class="place-desc">Viersterrenhotel van Accor (ALL-punten), met buitenzwembad, op 5 tot 10 minuten van de MRT-stations Bugis en Bencoolen. Drie tweepersoonskamers op dezelfde verdieping: ouders, jongens, meisjes. Vraag connecting rooms waar het kan. Een appartement is hier geen optie: in Singapore moet je een serviced apartment wettelijk minstens 6 nachten huren.</div>
-    <div class="place-meta"><span class="pill">check-out 12:00</span><span class="pill book">late check-out tot 18:00 vragen op 17/7</span><span class="pill">vanaf ca. $138/nacht voor 2 (Expedia, nov. 2026)</span></div>
-  </div>
-  <div class="map-container"><iframe src="https://www.google.com/maps?q=1.299523,103.853104&output=embed" loading="lazy" allowfullscreen=""></iframe></div>
+  <div data-slot="singapore-hotel"></div>
 
   <!-- DAG 10 vervolg -->
   <div class="day">
     <div class="day-header">
       <div class="day-number singapore">10</div>
       <div>
-        <div class="day-title">Eerste avond: de Supertrees</div>
+        <div class="day-title">Eerste avond: <span data-day-title="g-wo-avond"></span></div>
         <div class="day-date">Woensdag 14 juli 2027 &bull; de enige activiteit op deze reisdag</div>
       </div>
     </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/2016-04-03_Supertree_Grove%2C_Gardens_by_the_Bay_15.jpg?width=960" alt="Supertree Grove" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:2016-04-03_Supertree_Grove%2C_Gardens_by_the_Bay_15.jpg" target="_blank">Maksym Kozlenko</a></figcaption></figure>
-      <div class="place-type">Avond &bull; vanaf 18:30</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Supertree+Grove+Gardens+by+the+Bay" target="_blank">Gardens by the Bay: Supertree Grove en Garden Rhapsody</a></div>
-      <div class="place-address">MRT Bugis &rarr; Bayfront (Downtown Line, 2 haltes)</div>
-      <div class="place-desc">De buitentuinen zijn gratis. Om 19:45 en 20:45 doen de Supertrees een licht- en muziekshow van een kwartier; ga liggen op de grond onder de bomen. Eten in het hawker centre <strong>Satay by the Bay</strong> aan de rand van de tuin. De betalende serres slaan we over; die zijn mooi, maar duur voor zes.</div>
-      <div class="place-meta"><span class="pill free">gratis</span></div>
-    </div>
+    <div data-slot="g-wo-avond"></div>
   </div>
 
   <!-- DAG 11 -->
@@ -741,30 +360,17 @@
     <div class="day-header">
       <div class="day-number singapore">11</div>
       <div>
-        <div class="day-title">Pulau Ubin: het Singapore van vroeger</div>
+        <div class="day-title" data-day-title="g-do-ochtend,g-do-avond"></div>
         <div class="day-date">Donderdag 15 juli 2027</div>
       </div>
     </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Singapore_Pulau_Ubin_Chek_Jawa_34.jpg?width=960" alt="Chek Jawa op Pulau Ubin" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Singapore_Pulau_Ubin_Chek_Jawa_34.jpg" target="_blank">Zairon</a></figcaption></figure>
-      <div class="place-type">Ochtend &bull; vertrek 07:30</div>
-      <div class="place-name"><a href="https://www.nparks.gov.sg/pulau-ubin" target="_blank">Pulau Ubin</a></div>
-      <div class="place-address">MRT naar Tanah Merah, bus 2 naar Changi Village, ca. 1 uur</div>
-      <div class="place-desc">Een eiland van 3 bij 3 km met een laatste <em>kampung</em> (dorp), mangroven en zandwegen. Ontbijt in het Changi Village Hawker Centre, dan de <em>bumboat</em> (een houten veerbootje dat vertrekt zodra er 12 mensen zijn, 10 tot 15 minuten). Huur fietsen bij de steiger en fiets naar <strong>Chek Jawa</strong>, een plankenpad door de mangroven en over het wad. Terug rond 13:00, voor de hitte.</div>
-      <div class="place-meta"><span class="pill">boot S$4 pp enkel, cash</span><span class="pill">fiets S$8&ndash;15 per dag</span><span class="pill">geen geldautomaat op het eiland</span></div>
-    </div>
+    <div data-slot="g-do-ochtend"></div>
     <div class="place">
       <div class="place-type">Namiddag</div>
       <div class="place-name">Zwembad in het hotel</div>
-      <div class="place-desc">Uitrusten tijdens de warmste uren en de dagelijkse bui.</div>
+      <div class="place-desc">Uitrusten tijdens de warmste uren en de dagelijkse bui. Valt weg als Universal Studios wint.</div>
     </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_Sultan_and_Bussorah_Street%2C_Singapore%2C_in_the_evening_-_20140418.jpg?width=960" alt="Sultan-moskee en Bussorah Street" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Masjid_Sultan_and_Bussorah_Street%2C_Singapore%2C_in_the_evening_-_20140418.jpg" target="_blank">Wikimedia Commons</a></figcaption></figure>
-      <div class="place-type">Avond</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Kampong+Glam+Singapore" target="_blank">Kampong Glam</a></div>
-      <div class="place-address">10 minuten wandelen van het hotel</div>
-      <div class="place-desc">De Maleis-Arabische wijk rond de gouden koepel van de Sultan-moskee, met Haji Lane (muurschilderingen, kleine winkels) en Arab Street. Eten bij <strong>Zam Zam</strong> tegenover de moskee: <em>murtabak</em> (gevulde pannenkoek), al sinds 1908, goedkoop.</div>
-    </div>
+    <div data-slot="g-do-avond"></div>
   </div>
 
   <!-- DAG 12 -->
@@ -772,36 +378,13 @@
     <div class="day-header">
       <div class="day-number singapore">12</div>
       <div>
-        <div class="day-title">Boven de bomen, hawkers en de baai bij nacht</div>
+        <div class="day-title" data-day-title="g-vr-ochtend,g-vr-middag,g-vr-avond"></div>
         <div class="day-date">Vrijdag 16 juli 2027</div>
       </div>
     </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Henderson_Waves_augusti_2023.jpg?width=960" alt="Henderson Waves" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Henderson_Waves_augusti_2023.jpg" target="_blank">Johan Jönsson</a></figcaption></figure>
-      <div class="place-type">Ochtend &bull; 08:00</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Henderson+Waves" target="_blank">Southern Ridges en Henderson Waves</a></div>
-      <div class="place-address">start aan HortPark (MRT Labrador Park of Haw Par Villa)</div>
-      <div class="place-desc">Een wandeling van 2 tot 3 uur over loopbruggen in de boomtoppen (Forest Walk) naar Henderson Waves, de golvende houten brug op 36 m hoogte, en verder naar Mount Faber. Gratis en grotendeels in de schaduw.</div>
-      <div class="place-meta"><span class="pill free">gratis</span></div>
-    </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tiong_Bahru_Market_and_Food_Centre.JPG?width=960" alt="Tiong Bahru Market" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Tiong_Bahru_Market_and_Food_Centre.JPG" target="_blank">Terence Ong</a></figcaption></figure>
-      <div class="place-type">Lunch</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Tiong+Bahru+Market" target="_blank">Tiong Bahru Market</a></div>
-      <div class="place-desc">Hawker centre in een wijk met art-deco-flats uit de jaren 1930. Probeer <em>chwee kueh</em>, <em>char kway teow</em> en <em>lor mee</em>. Iedereen kiest zijn eigen kraam; reken op S$5 tot S$8 per gerecht.</div>
-    </div>
-    <div class="place">
-      <div class="place-type">Namiddag</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Buddha+Tooth+Relic+Temple" target="_blank">Chinatown</a></div>
-      <div class="place-desc">De Buddha Tooth Relic Temple (gratis, schouders en knie&euml;n bedekt) en de Sri Mariamman, de oudste hindoetempel van de stad. Bubble tea of <em>kaya toast</em> als tussendoortje. Bij een bui: terug naar het hotel.</div>
-    </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Singapore_%28SG%29%2C_Marina_Bay%2C_Night_View_--_2019_--_4697.jpg?width=960" alt="Marina Bay bij nacht" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Singapore_%28SG%29%2C_Marina_Bay%2C_Night_View_--_2019_--_4697.jpg" target="_blank">Wikimedia Commons</a></figcaption></figure>
-      <div class="place-type">Avond</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Event+Plaza+Marina+Bay+Sands" target="_blank">Rond Marina Bay en de Spectra-show</a></div>
-      <div class="place-desc">Eten in <strong>Lau Pa Sat</strong>: vanaf 19:00 gaat de straat ernaast dicht en worden er sat&eacute;grills op gezet. Wandel daarna langs de Merlion en over de Helix Bridge naar het Event Plaza voor <strong>Spectra</strong>, een gratis licht- en watershow van 15 minuten (20:00 en 21:00, op vrijdag ook 22:00).</div>
-      <div class="place-meta"><span class="pill free">show gratis</span></div>
-    </div>
+    <div data-slot="g-vr-ochtend"></div>
+    <div data-slot="g-vr-middag"></div>
+    <div data-slot="g-vr-avond"></div>
   </div>
 
   <!-- DAG 13 -->
@@ -809,22 +392,15 @@
     <div class="day-header">
       <div class="day-number singapore">13</div>
       <div>
-        <div class="day-title">Laatste dag en de nachtvlucht naar huis</div>
+        <div class="day-title">Laatste dag: <span data-day-title="g-za-ochtend"></span> en de nachtvlucht</div>
         <div class="day-date">Zaterdag 17 juli 2027 &bull; reisdag</div>
       </div>
     </div>
-    <div class="place">
-    <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Waterfall_in_the_Singapore_Botanic_Gardens.jpg?width=960" alt="Waterval in de Botanic Gardens" loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Waterfall_in_the_Singapore_Botanic_Gardens.jpg" target="_blank">Maksym Kozlenko</a></figcaption></figure>
-      <div class="place-type">Ochtend &bull; de activiteit van vandaag</div>
-      <div class="place-name"><a href="https://maps.google.com/?q=Singapore+Botanic+Gardens" target="_blank">Singapore Botanic Gardens</a></div>
-      <div class="place-address">MRT Botanic Gardens (Downtown Line, rechtstreeks vanaf Bencoolen)</div>
-      <div class="place-desc">Werelderfgoed en gratis. Regenwoud midden in de stad, een zwanenmeer, en als enige betalende onderdeel de National Orchid Garden. Lunch in het Adam Road Food Centre, aan de ingang van de tuin (bekend om de <em>nasi lemak</em>).</div>
-      <div class="place-meta"><span class="pill free">tuin gratis</span><span class="pill">orchideeëntuin ca. S$15</span></div>
-    </div>
-    <figure class="photo solo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rain_Vortex_Jewel_Changi_Airport.jpg?width=960" alt="Rain Vortex in Jewel Changi" loading="lazy"><figcaption>Rain Vortex, Jewel Changi &bull; Foto: <a href="https://commons.wikimedia.org/wiki/File:Rain_Vortex_Jewel_Changi_Airport.jpg" target="_blank">kallerna</a></figcaption></figure>
+    <div data-slot="g-za-ochtend"></div>
+    <figure class="photo solo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rain_Vortex_Jewel_Changi_Airport.jpg?width=960" alt="Rain Vortex in Jewel Changi" loading="lazy"><figcaption>Rain Vortex, Jewel Changi &bull; Foto: <a href="https://commons.wikimedia.org/wiki/File:Rain_Vortex_Jewel_Changi_Airport.jpg" target="_blank">kallerna, CC BY-SA 4.0</a></figcaption></figure>
     <ul class="timeline">
       <li><span class="t">14:00</span>Terug in het hotel: zwembad, douchen, inpakken (late check-out tot 18:00).</li>
-      <li><span class="t">18:00</span>MRT naar Changi Airport, ca. 45 minuten.</li>
+      <li><span class="t">18:00</span>MRT of twee Grabs naar Changi Airport.</li>
       <li><span class="t">19:00</span><strong>Jewel Changi</strong>: eten in de food court en om 20:00 de licht- en muziekshow op de Rain Vortex, de hoogste binnenwaterval ter wereld (gratis).</li>
       <li><span class="t">20:15</span>Inchecken (balies openen meestal 3 uur voor vertrek), paspoortcontrole.</li>
     </ul>
@@ -836,12 +412,9 @@
         Goedkoper alternatief: Singapore Airlines rechtstreeks naar Amsterdam, 23:55 &rarr; 07:15 (+1), ca. &euro;499 pp, daarna trein naar huis
       </div>
     </div>
-    <div class="skip"><strong>Bewust overgeslagen in Singapore</strong>
+    <div class="skip"><strong>Bewust niet in de stemming</strong>
       <ul>
-        <li>Sentosa en Universal Studios: een dure dag voor iets wat je overal ter wereld vindt.</li>
-        <li>Singapore Flyer en de SkyPark van Marina Bay Sands: de Southern Ridges en de gratis shows geven het uitzicht.</li>
-        <li>Clarke Quay: dure bars aan de rivier.</li>
-        <li>De betalende serres van Gardens by the Bay: mooi, maar de gratis tuinen en de show zijn het hoogtepunt.</li>
+        <li>Singapore Flyer: de SkyPark en de gratis shows geven het uitzicht al.</li>
       </ul>
     </div>
   </div>
@@ -864,25 +437,13 @@
       <div class="day-number travel">&#10003;</div>
       <div>
         <div class="day-title">Boekingslijst</div>
-        <div class="day-date">E&eacute;n lijst vanaf de eerste boeking: wat, wanneer, voor wie, code</div>
+        <div class="day-date">E&eacute;n lijst vanaf de eerste boeking: wat, wanneer, voor wie, code. Hotels en tickets volgen de stemming.</div>
       </div>
     </div>
     <div class="tablewrap">
-    <table class="list">
-      <tr><th>#</th><th>Wat</th><th>Data</th><th>Voor</th><th>Wanneer boeken</th><th>Code</th></tr>
-      <tr><td>1</td><td>Scoot Naha &rarr; Singapore + ruimbagage</td><td>14/7</td><td>6</td><td>Nu, al te koop</td><td class="code">open</td></tr>
-      <tr><td>2</td><td>Lufthansa BRU &rarr; ICN en SIN &rarr; BRU (multi-city)</td><td>5/7 en 17/7</td><td>6</td><td>Samen met 1</td><td class="code">open</td></tr>
-      <tr><td>3</td><td>Korean Air Incheon &rarr; Naha, <strong>09:20</strong></td><td>9/7</td><td>6</td><td>Na 2</td><td class="code">open</td></tr>
-      <tr><td>4</td><td>Oceana Portvillage Zamami, 3 kamers (annuleerbaar)</td><td>9 tot 13/7</td><td>6</td><td>Snel, klein eiland</td><td class="code">open</td></tr>
-      <tr><td>4b</td><td>Mercure Okinawa Naha, 3 kamers (annuleerbaar)</td><td>13 tot 14/7</td><td>6</td><td>Na de vluchten</td><td class="code">open</td></tr>
-      <tr><td>5</td><td>Somerset Palace Seoul, 2 units</td><td>6 tot 9/7</td><td>6</td><td>Na de vluchten</td><td class="code">open</td></tr>
-      <tr><td>6</td><td>Mercure Singapore Bugis, 3 kamers + late check-out</td><td>14 tot 17/7</td><td>6</td><td>Na de vluchten</td><td class="code">open</td></tr>
-      <tr><td>7</td><td>Queen Zamami: heen 9/7 16:00, terug 13/7 10:00</td><td>9/7 en 13/7</td><td>6</td><td>Vanaf 2 maanden vooraf (9 mei)</td><td class="code">open</td></tr>
-      <tr><td>8</td><td>Kajak- en snorkeltocht Zamami</td><td>11/7</td><td>6</td><td>Voorjaar 2027</td><td class="code">open</td></tr>
-      <tr><td>9</td><td>Secret Garden Changdeokgung, Engels 14:30</td><td>7/7</td><td>6</td><td>Zodra online</td><td class="code">open</td></tr>
-    </table>
+    <table class="list" id="booking-rows"></table>
     </div>
-    <div class="tip"><div class="tip-label">Werkwijze</div>Elke bevestiging meteen in deze lijst, met de code. Dan staat deze pagina klaar voor vertrek en hoeven we niet door Gmail te zoeken.</div>
+    <div class="tip"><div class="tip-label">Werkwijze</div>Pas boeken als de stemming voor dat onderdeel rond is. Elke bevestiging meteen in deze lijst, met de code. Dan staat deze pagina klaar voor vertrek en hoeven we niet door Gmail te zoeken.</div>
   </div>
 
   <!-- ============ PRAKTISCH ============ -->
@@ -907,7 +468,7 @@
     <div class="info-box"><strong>Seoul:</strong> moessonseizoen, 23 tot 30&deg;C, vochtig, buien. Regenjas en een tweede paar schoenen.<br><strong>Okinawa:</strong> meestal na het regenseizoen, rond 31&deg;C, felle zon. Zonnecr&egrave;me die koraal niet beschadigt, rashguards en eventueel eigen snorkelmaskers. Tyfoonkans neemt toe vanaf half juli; volg de JMA-app, want bij hoge golven vallen de boten uit.<br><strong>Singapore:</strong> 26 tot 32&deg;C, korte onweersbuien in de namiddag. Binnen is de airco koud: een trui voor de MRT.</div>
 
     <h3>Noodnummers</h3>
-    <div class="info-box"><strong>Korea:</strong> politie 112, ambulance 119, Tourist Helpline 1330 (Engels)<br><strong>Japan:</strong> politie 110, ambulance en brandweer 119<br><strong>Singapore:</strong> politie 999, ambulance 995<br><strong>Somerset Palace Seoul:</strong> +82 2 6730 8888 &nbsp;&bull;&nbsp; <strong>Toeristenkantoor Zamami:</strong> +81 98 987 2277 &nbsp;&bull;&nbsp; <strong>Mercure Okinawa Naha:</strong> +81 98 855 7111 &nbsp;&bull;&nbsp; <strong>Queen Zamami:</strong> +81 98 868 4567</div>
+    <div class="info-box"><strong>Korea:</strong> politie 112, ambulance 119, Tourist Helpline 1330 (Engels)<br><strong>Japan:</strong> politie 110, ambulance en brandweer 119<br><strong>Singapore:</strong> politie 999, ambulance 995<br><strong>Toeristenkantoor Zamami:</strong> +81 98 987 2277 &nbsp;&bull;&nbsp; <strong>Queen Zamami:</strong> +81 98 868 4567<br><span id="hotel-phones"></span></div>
   </div>
 
   <!-- ============ BRONNEN ============ -->
@@ -916,69 +477,56 @@
       <div class="day-number travel">i</div>
       <div>
         <div class="day-title">Bronnen en betrouwbaarheid</div>
-        <div class="day-date">Opgezocht op 30 november 2026; prijzen en uren voor juli 2027 kunnen nog veranderen</div>
+        <div class="day-date">Opgezocht op 30 november en 5 december 2026; prijzen en uren voor juli 2027 kunnen nog veranderen</div>
       </div>
     </div>
     <ul class="sources">
       <li>Vluchturen en prijzen: Google Flights, 30/11/2026. Uren betrouwbaar, prijzen veranderen dagelijks. <span class="rel mid">middel</span></li>
       <li>Somerset Palace Seoul, kamertypes en capaciteit: <a href="https://www.discoverasr.com/en/somerset-serviced-residence/korea-south/somerset-palace-seoul" target="_blank">offici&euml;le Ascott-site</a>. <span class="rel high">hoog</span></li>
-      <li>Oceana Portvillage Zamami, ligging, 34 kamers, check-in tot 18:30, check-out 10:00: Hotels.com, Expedia, Trip.com. Geen offici&euml;le site nagekeken; kamerindeling voor zes bevestigen bij boeking. <span class="rel mid">middel</span></li>
-      <li>Mercure Okinawa Naha, adres en GPS: <a href="https://all.accor.com/hotel/8725/index.en.shtml" target="_blank">offici&euml;le Accor-pagina</a>. <span class="rel high">hoog</span></li>
-      <li>Queen Zamami, zomeruren (Tomari 16:00, Zamami 10:00 en 17:20) en prijzen 2026 (&yen;3.950 enkel, &yen;7.510 retour): Wikitravel, Zamami Tourist Info, Okinawa Bookmark, Activity Japan. Uurrooster wisselt per maand: officieel nakijken. <span class="rel mid">middel</span></li>
-      <li>Dorpsbus &yen;300 en dorpsboot naar Aka &yen;300, vier keer per dag: Wikivoyage, Sygic, Zamami English Guide. <span class="rel mid">middel</span></li>
-      <li>Kajaktochten naar Gahi en Agenashiku, stroming, prijs rond &yen;8.800: Japanse overheid (MLIT-teksten), Activity Japan, KKday. <span class="rel mid">middel</span></li>
-      <li>Mercure Singapore Bugis, adres en GPS: <a href="https://all.accor.com/hotel/A0D7/index.en.shtml" target="_blank">offici&euml;le Accor-pagina</a>. Connecting rooms niet bevestigd. <span class="rel high">hoog</span></li>
+      <li>Orakai Insadong Suites (ex-Fraser Suites Insadong), appartementen met 3 en 4 slaapkamers, binnenzwembad, toeslag extra personen: Hotels.com en Expedia, dec. 2026. Indeling voor zes bij boeking bevestigen. <span class="rel mid">middel</span></li>
+      <li>Marriott Executive Apartments Seoul, suite met 3 slaapkamers voor 6, binnenzwembad, telefoon: <a href="https://www.marriott.com/en-us/hotels/seler-yeouido-park-centre-seoul-marriott-executive-apartments/overview/" target="_blank">Marriott</a>, Travelocity, Booking.com. <span class="rel mid">middel</span></li>
+      <li>Oceana Portvillage Zamami, ligging, check-in tot 18:30, check-out 10:00: Hotels.com, Expedia, Trip.com, Ikyu. Bronnen geven 29 tot 34 kamers. <span class="rel mid">middel</span></li>
+      <li>Yenn&rsquo;s Marina Inn (condo&rsquo;s voor 4, kitchenette) en St.maire ZAMAMI (5 min van de haven, check-in 15:00&ndash;18:00): Hotels.com, Expedia, Trip.com. Afstand Yenn&rsquo;s tot de haven spreekt elkaar tegen. <span class="rel mid">middel</span></li>
+      <li>Mercure Okinawa Naha en Mercure Singapore Bugis, adres en GPS: offici&euml;le Accor-pagina&rsquo;s (<a href="https://all.accor.com/hotel/8725/index.en.shtml" target="_blank">Naha</a>, <a href="https://all.accor.com/hotel/A0D7/index.en.shtml" target="_blank">Bugis</a>). <span class="rel high">hoog</span></li>
+      <li>Hyatt Regency Naha (3-6-20 Makishi, 7 min van station Makishi) en Rihga Royal Gran Okinawa (verbonden met station Asahibashi): Okinawa Convention &amp; Visitors Bureau, Japan Station, Hotels.com. <span class="rel high">hoog</span></li>
+      <li>Grand Hyatt Singapore (connecting rooms) en Shangri-La Rasa Sentosa (familiekamers, prijzen 2026): <a href="https://www.hyatt.com/grand-hyatt/en-US/sinrs-grand-hyatt-singapore" target="_blank">Hyatt</a> en <a href="https://www.shangri-la.com/singapore/rasasentosaresort/" target="_blank">Shangri-La</a>, plus familiereviews. <span class="rel mid">middel</span></li>
       <li>Minimumverblijf van 6 nachten voor serviced apartments in Singapore: TheSmartLocal en de offici&euml;le PARKROYAL-pagina. <span class="rel high">hoog</span></li>
+      <li>Queen Zamami, zomeruren en prijzen 2026: Wikitravel, Zamami Tourist Info, Okinawa Bookmark, Activity Japan. Uurrooster wisselt per maand: officieel nakijken. <span class="rel mid">middel</span></li>
+      <li>Dorpsbus en dorpsboot naar Aka (&yen;300): Wikivoyage, Sygic, Zamami English Guide. <span class="rel mid">middel</span></li>
+      <li>Uitkijkpunten Zamami (Marilyn, Kaminohama, Inazaki 120 m, Unajinosachi): teksten van het Japanse ministerie MLIT en Japan National Parks. <span class="rel high">hoog</span></li>
+      <li>Kajaktochten, proefduiken, bootsnorkeltochten op Zamami: MLIT-teksten, Activity Japan, KKday. SUP-tochten en watertaxi naar onbewoonde eilandjes: algemeen aanbod, operator niet apart nagekeken. <span class="rel low">laag</span></li>
       <li>Heropening hoofdhal Shuri op 23/11/2026: japan-guide.com, Time Out, Jiji Press. <span class="rel high">hoog</span></li>
+      <li>DMM Kariyushi Aquarium (adres, 9:00&ndash;20:00, ca. 20 min van de luchthaven): <a href="https://en.kariyushi-aquarium.com/" target="_blank">offici&euml;le site</a> en Veltra. <span class="rel high">hoog</span></li>
       <li>Bukchon, rode zone 10:00 tot 17:00 en boete: Korea Times, Korea JoongAng Daily. <span class="rel high">hoog</span></li>
-      <li>Changdeokgung en Secret Garden, prijzen en Engelse rondleidingen: Seoul Tourism Organization en reisgidsen; bronnen spreken elkaar deels tegen over uren en prijs. <span class="rel mid">middel</span></li>
+      <li>Changdeokgung en Secret Garden, prijzen en Engelse rondleidingen: Seoul Tourism Organization en reisgidsen; bronnen spreken elkaar deels tegen. <span class="rel mid">middel</span></li>
+      <li>Lotte World After4 (&#8361;55.000 volle prijs, vanaf 16:00): reisblogs 2026; offici&euml;le site nakijken. <span class="rel mid">middel</span></li>
+      <li>Banpo-regenboogfontein (gratis, maart tot oktober): The Seoul Guide, Lonely Planet, Time Out. Uren per seizoen nakijken. <span class="rel mid">middel</span></li>
+      <li>Andere Seoul-opties (Myeongdong, N Seoul Tower, Starfield, Seoullo, Noryangjin, Seoul Sky, jjimjilbang): algemene kennis en reisgidsen, niet apart nagekeken voor 2027. <span class="rel low">laag</span></li>
       <li>K-ETA-vrijstelling tot 31/12/2026: <a href="https://www.mofa.go.kr/be-en/brd/m_7440/view.do?seq=749020" target="_blank">Koreaanse ambassade in Belgi&euml;</a>. <span class="rel high">hoog</span></li>
-      <li>Garden Rhapsody 19:45 en 20:45, Spectra 20:00 en 21:00 (vr/za ook 22:00), Jewel 20:00 en 21:00: offici&euml;le sites en gidsen, 2026. <span class="rel mid">middel</span></li>
+      <li>Night Safari, open vanaf 18:30: <a href="https://mandai.com/night-safari" target="_blank">offici&euml;le Mandai-site</a>; andere sites noemen 19:15. <span class="rel mid">middel</span></li>
+      <li>MacRitchie TreeTop Walk (250 m, lus ca. 7 km, maandag dicht): Time Out Singapore, Little Day Out, gidsen 2026. <span class="rel mid">middel</span></li>
+      <li>Garden Rhapsody, Spectra, Jewel-show: offici&euml;le sites en gidsen, 2026. <span class="rel mid">middel</span></li>
       <li>Pulau Ubin, boot S$4 en fietsprijzen: NParks en Time Out Singapore. <span class="rel high">hoog</span></li>
-      <li>Eethuisjes (Zam Zam, Tongin-markt): algemene kennis en kaartvermeldingen, niet apart nagekeken. Uren en rustdagen v&oacute;&oacute;r vertrek checken. <span class="rel low">laag</span></li>
+      <li>Andere Singapore-opties (Universal Studios, SkyPark, serres, ArtScience, Wings of Time, Newton, Haw Par Villa, East Coast Park): algemene kennis; prijzen en uren v&oacute;&oacute;r boeking nakijken. <span class="rel low">laag</span></li>
+      <li>Eethuisjes (Zam Zam, Tongin-markt): algemene kennis en kaartvermeldingen, niet apart nagekeken. <span class="rel low">laag</span></li>
+      <li>Tripadvisor-knoppen openen een zoekopdracht op tripadvisor.com met de naam van de plek; kies daar het juiste resultaat. <span class="rel mid">middel</span></li>
       <li>Weer: klimaatgemiddelden (KMA, JMA, MSS). Elk jaar anders. <span class="rel mid">middel</span></li>
     </ul>
 
     <h3>Foto&rsquo;s</h3>
-    <p class="sources" style="margin-bottom:8px;">Alle foto&rsquo;s komen van Wikimedia Commons, met een vrije licentie (meestal Creative Commons). Auteur en licentie staan op de bestandspagina achter elke link. Van Somerset Palace Seoul en Mercure Okinawa Naha bestaan daar geen vrije foto&rsquo;s; daar staat een beeld van de buurt. Foto&rsquo;s van de hotels zelf vind je op hun eigen sites.</p>
-    <ul class="credits">
-      <li>Jogyesa-tempel naast het hotel: <a href="https://commons.wikimedia.org/wiki/File:Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg" target="_blank">Richard Mortel</a></li>
-      <li>Gwangjang-markt: <a href="https://commons.wikimedia.org/wiki/File:Gwangjang_Market%2C_Seoul_02.jpg" target="_blank">Bgag</a></li>
-      <li>Troonzaal Geunjeongjeon in Gyeongbokgung: <a href="https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg" target="_blank">Basile Morin</a></li>
-      <li>Hanok-huizen in Bukchon: <a href="https://commons.wikimedia.org/wiki/File:Bukchon_Hanok_Village_01.jpg" target="_blank">Bgag</a></li>
-      <li>Buyongji-vijver in de Secret Garden: <a href="https://commons.wikimedia.org/wiki/File:Changdeokgung%2C_Seoul_-_Changdeokgung3136.jpg" target="_blank">lumoplank</a></li>
-      <li>Stadsmuur op Inwangsan: <a href="https://commons.wikimedia.org/wiki/File:Seoul_Wall_with_the_N_Seoul_Tower_in_the_Background.jpg" target="_blank">Ethan Doyle White</a></li>
-      <li>Zomeravond in een Hangang-park: <a href="https://commons.wikimedia.org/wiki/File:Typical_evening_in_Han_river_park_Seoul.jpg" target="_blank">auteur op de bestandspagina</a></li>
-      <li>Haven van Zamami vanaf de heuvel: <a href="https://commons.wikimedia.org/wiki/File:Zamamijima.jpg" target="_blank">Si-take</a></li>
-      <li>Furuzamami Beach: <a href="https://commons.wikimedia.org/wiki/File:Furuzamami_beach_Okinawa_Zamami.jpg" target="_blank">Hashi photo</a></li>
-      <li>Uitzicht vanaf Takatsukiyama: <a href="https://commons.wikimedia.org/wiki/File:Takatuki_View_in_Zamami_Island_Okinawa001.jpg" target="_blank">auteur op de bestandspagina</a></li>
-      <li>Zeekajak bij Zamami: <a href="https://commons.wikimedia.org/wiki/File:Sea_kayaking_Zamami_Okinawa.jpg" target="_blank">auteur op de bestandspagina</a></li>
-      <li>Ama Beach: <a href="https://commons.wikimedia.org/wiki/File:Ama_beach_in_Zamami_Island.jpg" target="_blank">Hashi photo</a></li>
-      <li>Strand en dorp van Aka: <a href="https://commons.wikimedia.org/wiki/File:Aka_Beach_And_Aka_Village_2010_%287788%29.JPG" target="_blank">auteur op de bestandspagina</a></li>
-      <li>Kasteel Shuri: <a href="https://commons.wikimedia.org/wiki/File:Naha_Shuri_Castle50s3s4500.jpg" target="_blank">663highland</a></li>
-      <li>Yui Rail-monorail in Naha: <a href="https://commons.wikimedia.org/wiki/File:Naha_Okinawa_Japan_Monorail-01.jpg" target="_blank">Uwe Aranas</a></li>
-      <li>Mercure Singapore Bugis: <a href="https://commons.wikimedia.org/wiki/File:Hotel_Mercure%2C_Middle_Road%2C_Singapur%2C_2023-08-16%2C_DD_04.jpg" target="_blank">Diego Delso</a></li>
-      <li>Supertree Grove: <a href="https://commons.wikimedia.org/wiki/File:2016-04-03_Supertree_Grove%2C_Gardens_by_the_Bay_15.jpg" target="_blank">Maksym Kozlenko</a></li>
-      <li>Chek Jawa op Pulau Ubin: <a href="https://commons.wikimedia.org/wiki/File:Singapore_Pulau_Ubin_Chek_Jawa_34.jpg" target="_blank">Zairon</a></li>
-      <li>Sultan-moskee en Bussorah Street: <a href="https://commons.wikimedia.org/wiki/File:Masjid_Sultan_and_Bussorah_Street%2C_Singapore%2C_in_the_evening_-_20140418.jpg" target="_blank">auteur op de bestandspagina</a></li>
-      <li>Henderson Waves: <a href="https://commons.wikimedia.org/wiki/File:Henderson_Waves_augusti_2023.jpg" target="_blank">Johan Jönsson</a></li>
-      <li>Tiong Bahru Market: <a href="https://commons.wikimedia.org/wiki/File:Tiong_Bahru_Market_and_Food_Centre.JPG" target="_blank">Terence Ong</a></li>
-      <li>Marina Bay bij nacht: <a href="https://commons.wikimedia.org/wiki/File:Singapore_%28SG%29%2C_Marina_Bay%2C_Night_View_--_2019_--_4697.jpg" target="_blank">auteur op de bestandspagina</a></li>
-      <li>Waterval in de Botanic Gardens: <a href="https://commons.wikimedia.org/wiki/File:Waterfall_in_the_Singapore_Botanic_Gardens.jpg" target="_blank">Maksym Kozlenko</a></li>
-      <li>De snelle boot Queen Zamami: <a href="https://commons.wikimedia.org/wiki/File:Queen_Zamami_202407.jpg" target="_blank">auteur op de bestandspagina</a></li>
-      <li>Rain Vortex in Jewel Changi: <a href="https://commons.wikimedia.org/wiki/File:Rain_Vortex_Jewel_Changi_Airport.jpg" target="_blank">kallerna</a></li>
-      <li>Seoul vanaf Inwangsan: <a href="https://commons.wikimedia.org/wiki/File:Seoul_City_Wall_and_Downtown_Seoul_from_Inwangsan_in_2023.jpg" target="_blank">auteur op de bestandspagina</a></li>
-      <li>Furuzamami Beach: <a href="https://commons.wikimedia.org/wiki/File:JAP_Zamami_Furuzamami_Beach.jpg" target="_blank">Grueslayer</a></li>
-      <li>Gardens by the Bay bij nacht: <a href="https://commons.wikimedia.org/wiki/File:Singapore_Gardens_by_the_Bay_viewed_from_Marina_Bay_Sands_bei_Nacht_04.jpg" target="_blank">Zairon</a></li>
-    </ul>
+    <p class="sources" style="margin-bottom:8px;">Alle foto&rsquo;s komen van Wikimedia Commons, met een vrije licentie (Creative Commons of publiek domein). Bij elke foto staan de maker en de licentie; de link opent de bestandspagina. Van de meeste hotels bestaan geen vrije foto&rsquo;s: daar staat de buurt, de haven of het station, met dat in het bijschrift. Het koraalrif bij de proefduik is een illustratie van elders. Elke foto is bekeken en gecontroleerd op 5 december 2026.</p>
   </div>
 
 </div>
 
 <div class="footer">
   Azi&euml; 2027 &nbsp;&bull;&nbsp; Seoul, Okinawa, Singapore &nbsp;&bull;&nbsp; 5 tot 18 juli 2027
-  <div class="updated">Versie 3, 30 november 2026: foto&rsquo;s toegevoegd; ontwerp, nog niets geboekt</div>
+  <div class="updated">Versie 4, 5 december 2026: stemming over hotels en activiteiten; ontwerp, nog niets geboekt</div>
 </div>
 
+<script src="js/config.js"></script>
+<script src="js/options.js"></script>
+<script src="js/votes.js"></script>
+<script src="js/plan.js"></script>
 </body>
 </html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stemmen: Azië 2027</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="hero" style="padding: 56px 30px 40px;">
+  <h1 style="font-size: 2.6em;">Stemmen</h1>
+  <div class="subtitle">Azië 2027 &bull; hotels en activiteiten</div>
+  <div class="dates">Per keuze: geef je 1e, 2e en 3e voorkeur. De winnaars vormen automatisch het reisplan.</div>
+</div>
+
+<nav class="nav">
+  <div class="container">
+    <a href="index.html">&larr; Reisplan</a>
+    <a href="#seoul" class="seoul">Seoul</a>
+    <a href="#okinawa" class="okinawa">Okinawa</a>
+    <a href="#singapore" class="singapore">Singapore</a>
+    <a href="#who-panel" id="navme" style="background: var(--accent); border-color: var(--accent);">Wie ben jij?</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="panel" id="who-panel">
+    <h2>Wie ben jij?</h2>
+    <div class="who" id="who"></div>
+    <div class="progress" id="progress"></div>
+    <div class="jump" id="jump"></div>
+    <div class="mode" id="mode"></div>
+    <div class="pinrow" id="pinrow">
+      <label for="pin"><strong>Familiecode</strong> (één keer invullen):</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off">
+      <button class="btn secondary" id="pinsave" type="button">Bewaren</button>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>Zo werkt het.</strong> Tik bij een keuze op <em>1e</em>, <em>2e</em> of <em>3e</em>. Een 1e keus is 3 punten waard, een 2e 2 punten, een 3e 1 punt. Nog eens tikken haalt je stem weg. Je hoeft niet overal te stemmen. Bij gelijke stand wint de optie met de meeste 1e keuzes, en anders het oorspronkelijke voorstel. Iedereen ziet wie wat koos. Elke keuze bewaart zichzelf.
+  </div>
+
+  <div id="cats"></div>
+
+  <div class="vote-banner" style="margin: 40px 0;">
+    <span>Klaar? Het reisplan toont meteen de winnaars.</span>
+    <a class="btn" href="index.html">Bekijk het reisplan</a>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="footer">
+  Azi&euml; 2027 &nbsp;&bull;&nbsp; stemmen over hotels en activiteiten
+  <div class="updated">Tripadvisor-knoppen openen een zoekopdracht op tripadvisor.com</div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/options.js"></script>
+<script src="js/votes.js"></script>
+<script>
+(function () {
+  const V = window.TripVotes, T = V.T, esc = V.esc;
+  let votes = {}, mode = 'local', me = V.lsGet(V.LS.me, ''), saveTimer = null, dirty = false, loadedOnce = false;
+  if (!V.VOTER_IDS.includes(me)) me = '';
+  const $ = id => document.getElementById(id);
+
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  const DAYS = { Maandag: 'ma', Dinsdag: 'di', Woensdag: 'wo', Donderdag: 'do', Vrijdag: 'vr', Zaterdag: 'za', Zondag: 'zo' };
+  const BANNERS = {
+    seoul: 'Seoul_City_Wall_and_Downtown_Seoul_from_Inwangsan_in_2023.jpg',
+    okinawa: 'JAP_Zamami_Furuzamami_Beach.jpg',
+    singapore: 'Singapore_Gardens_by_the_Bay_viewed_from_Marina_Bay_Sands_bei_Nacht_04.jpg'
+  };
+  const openCards = new Set();
+  function chip(cat) {
+    if (cat.kind === 'hotel') return 'hotel ' + cat.title.replace(/^(Verblijf (in|op)|Nacht in) /, '');
+    const m = cat.when.match(/^(\S+) (\d+) juli · (.+)$/);
+    return m ? (DAYS[m[1]] || m[1]) + ' ' + m[2] + '/7 ' + m[3].replace('lunch en ', '') : cat.when;
+  }
+  function renderJump() {
+    let html = '', last = '';
+    T.categories.forEach(cat => {
+      if (cat.stop !== last) { html += '<span class="grp">' + esc(T.stops.find(x => x.id === cat.stop).name) + '</span>'; last = cat.stop; }
+      const done = me && votes[me] && votes[me][cat.id];
+      html += '<a href="#c-' + cat.id + '"' + (done ? ' class="done"' : '') + '>' + esc(chip(cat)) + '</a>';
+    });
+    $('jump').innerHTML = html;
+  }
+
+  function renderWho() {
+    $('navme').textContent = me ? 'Je stemt als ' + V.nameOf(me) : 'Wie ben jij?';
+    $('who').innerHTML = T.travelers.map(t =>
+      '<button type="button" data-id="' + t.id + '" class="' + (t.id === me ? 'on' : '') + '">' + esc(t.name) + '</button>').join('');
+    const total = T.categories.length;
+    const mine = me && votes[me] ? Object.keys(votes[me]).length : 0;
+    const who = V.votersWhoVoted(votes).map(V.nameOf);
+    $('progress').innerHTML = (me ? '<strong>' + esc(V.nameOf(me)) + '</strong>: ' + mine + ' van ' + total + ' keuzes gestemd. ' : 'Kies eerst je naam. ') +
+      (who.length ? 'Al gestemd: ' + who.map(esc).join(', ') + '.' : 'Nog niemand heeft gestemd.');
+    const m = $('mode');
+    m.className = 'mode ' + mode;
+    m.textContent = mode === 'shared' ? 'Gedeelde stemmen: iedereen ziet dezelfde stand.'
+      : mode === 'offline' ? 'De stemserver is niet bereikbaar. Probeer later opnieuw; je stemmen zijn nog niet bewaard.'
+      : 'Let op: de stemserver is nog niet ingesteld. Stemmen blijven alleen op dit toestel tot Pascal hem aanzet.';
+  }
+
+  function renderCats() {
+    let html = '', lastStop = '';
+    T.categories.forEach(cat => {
+      if (cat.stop !== lastStop) {
+        const s = T.stops.find(x => x.id === cat.stop);
+        const bg = "linear-gradient(120deg, rgba(15,22,35,0.82), rgba(15,22,35,0.35)), url('https://commons.wikimedia.org/wiki/Special:FilePath/" + BANNERS[cat.stop] + "?width=1280')";
+        html += '<div class="stop-banner ' + cat.stop + ' has-photo" id="' + cat.stop + '" style="margin-top:46px; min-height:170px; background-image:' + bg + ';"><div class="kicker">Stemmen</div><h2>' + esc(s.name) + '</h2></div>';
+        lastStop = cat.stop;
+      }
+      const t = V.tally(cat, votes);
+      const lead = t.voters
+        ? 'Stand: <strong>' + t.winner.opt.name + '</strong> leidt met ' + t.winner.score + ' punten (' + t.voters + ' van 6 gestemd).'
+        : 'Nog geen stemmen: het voorstel <strong>' + t.winner.opt.name + '</strong> staat voorlopig in het plan.';
+      html += '<div class="cat" id="c-' + cat.id + '"><div class="cat-head"><div class="cat-when">' + (cat.kind === 'hotel' ? 'Hotel &bull; ' : '') + cat.when + '</div>' +
+        '<div class="cat-title">' + cat.title + '</div>' + (cat.note ? '<div class="cat-note">' + cat.note + '</div>' : '') +
+        '<div class="cat-lead">' + lead + '</div><div class="swipe-hint">' + cat.options.length + ' opties: veeg opzij &rarr;</div></div><div class="opts" data-cat="' + cat.id + '">';
+      const myB = (me && votes[me] && votes[me][cat.id]) || {};
+      t.rows.forEach(r => {
+        const o = r.opt, mine = myB[o.id] || 0;
+        const btns = [1, 2, 3].map(n => '<button type="button" data-cat="' + cat.id + '" data-opt="' + o.id + '" data-rank="' + n + '"' +
+          (mine === n ? ' class="on"' : '') + (me ? '' : ' disabled') + '>' + n + 'e keus</button>').join('');
+        const pct = t.max ? Math.round(100 * r.score / t.max) : 0;
+        const voters = r.ranks.map(x => '<span>' + esc(V.nameOf(x.voter)) + ' ' + x.rank + 'e</span>').join('');
+        const after = '<div class="rank">' + btns + (me ? '' : '<span class="hint">kies eerst je naam bovenaan</span>') + '</div>' +
+          '<div class="score"><div class="bar"><span style="width:' + pct + '%"></span></div>' +
+          '<strong>' + r.score + ' punten</strong>' + (o.default ? ' &bull; oorspronkelijk voorstel' : '') +
+          (voters ? '<div class="voters">' + voters + '</div>' : '') + '</div>';
+        const leading = t.voters && t.winner.opt.id === o.id;
+        const key = cat.id + '/' + o.id;
+        html += V.cardHTML(o, { cls: 'opt' + (leading ? ' leading' : '') + (openCards.has(key) ? ' open' : ''), attr: ' data-key="' + key + '"', after, more: true });
+      });
+      html += '</div></div>';
+    });
+    $('cats').innerHTML = html;
+  }
+
+  function render() {
+    const keep = {};
+    document.querySelectorAll('.opts').forEach(el => { keep[el.dataset.cat] = el.scrollLeft; });
+    renderWho(); renderJump(); renderCats();
+    document.querySelectorAll('.opts').forEach(el => { if (keep[el.dataset.cat]) el.scrollLeft = keep[el.dataset.cat]; });
+  }
+
+  function scheduleSave() {
+    dirty = true;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(doSave, 700);
+  }
+  async function doSave() {
+    if (!me) return;
+    const res = await V.saveBallot(me, votes[me] || {});
+    if (res.ok) { dirty = false; toast(res.mode === 'local' ? 'Bewaard op dit toestel' : 'Opgeslagen'); return; }
+    if (res.needPin) { $('pinrow').classList.add('show'); toast('Vul eerst de familiecode in'); return; }
+    toast('Opslaan mislukt, probeer opnieuw');
+  }
+
+  async function refresh() {
+    if (dirty) return; // eigen wijzigingen niet overschrijven
+    const res = await V.loadVotes();
+    mode = res.mode;
+    if (res.mode === 'offline' && loadedOnce) return; // laatste stand houden
+    votes = res.votes; loadedOnce = true;
+    render();
+  }
+
+  $('who').addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]'); if (!b) return;
+    me = b.dataset.id; V.lsSet(V.LS.me, me); render();
+  });
+  $('cats').addEventListener('click', e => {
+    const mo = e.target.closest('button[data-more]');
+    if (mo) { const card = mo.closest('.place'); card.classList.add('open'); openCards.add(card.dataset.key); return; }
+    const b = e.target.closest('button[data-rank]'); if (!b || !me) return;
+    const cat = b.dataset.cat, opt = b.dataset.opt, rank = Number(b.dataset.rank);
+    votes[me] = votes[me] || {};
+    const c = Object.assign({}, votes[me][cat] || {});
+    if (c[opt] === rank) delete c[opt];
+    else {
+      Object.keys(c).forEach(k => { if (c[k] === rank) delete c[k]; }); // elke rang één keer
+      c[opt] = rank;
+    }
+    if (Object.keys(c).length) votes[me][cat] = c; else delete votes[me][cat];
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+    scheduleSave();
+  });
+  $('pinsave').addEventListener('click', () => {
+    V.lsSet(V.LS.pin, $('pin').value.trim());
+    $('pinrow').classList.remove('show');
+    doSave();
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  setInterval(refresh, 30000);
+
+  render();
+  refresh();
+})();
+</script>
+</body>
+</html>
