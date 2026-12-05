@@ -9,6 +9,6 @@ ALLOWED_ORIGINS = "https://pascalfacon.github.io"
 
 [[kv_namespaces]]
 binding = "VOTES"
-id = "VERVANG_DOOR_KV_NAMESPACE_ID"
+id = "b58ab9b242ff4025bb758db90332b110"
 
 # Familiecode als secret: npx wrangler secret put TRIP_PIN

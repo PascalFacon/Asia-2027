@@ -22,7 +22,7 @@ Flights, dates and the Zamami island base are fixed. For every hotel and every a
 | `css/style.css` | Shared styles |
 | `worker/` | Cloudflare Worker + KV that stores the votes; setup in `worker/README.md` |
 
-Until the Worker is deployed and `js/config.js` has its URL, votes stay on each phone and the trip page shows the original proposals.
+Votes are shared through the Worker at https://asia2027-votes.pascal-6e2.workers.dev (set in `js/config.js`). Saving asks once for the family code; reading is open. If `apiUrl` is ever emptied, votes stay on each phone and the trip page shows the original proposals.
 
 Tripadvisor tags link to a Tripadvisor search for each place (no listing IDs were guessed).
 
@@ -66,3 +66,4 @@ The live booking list on the page follows the vote. Fixed items:
 - 2026-12-05: **infrastructure:** new Cloudflare Worker + KV namespace `asia2027-votes` to store votes (code in `worker/`, setup in `worker/README.md`). Family code as Worker secret `TRIP_PIN`; CORS limited to pascalfacon.github.io. Not deployed yet; `js/config.js` `apiUrl` is empty until it is.
 - 2026-12-05: photos for 69 of 70 options (Wikimedia Commons, each checked by eye; author and licence in every caption, also for the older photos). Where a hotel has no free photo, the caption says what is shown instead (street, harbour, station). Photos load directly from thumb.wikimedia.org and hide themselves if they fail.
 - 2026-12-05: layout: one-line scrollable nav on phones; on the voting page the options of each choice sit side by side (swipe on phones, grid on desktop), long texts fold open with "meer lezen", a jump bar marks the choices you already voted on, stop banners with photos.
+- 2026-12-05: **infrastructure:** vote server deployed on Cloudflare (account pascal@facon.be). KV namespace `asia2027-votes` (id `b58ab9b242ff4025bb758db90332b110`); Worker `asia2027-votes` at https://asia2027-votes.pascal-6e2.workers.dev with the code from `worker/votes-worker.js`; binding `VOTES` to that namespace; variable `ALLOWED_ORIGINS` = `https://pascalfacon.github.io`; secret `TRIP_PIN` set by Pascal (not in the repo). `js/config.js` `apiUrl` now points to the Worker and the KV id is filled in `worker/wrangler.toml`. Checked: `GET /votes` returns an empty result, a save with a wrong code is refused (401).
