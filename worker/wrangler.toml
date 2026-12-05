@@ -1,0 +1,14 @@
+# Alleen nodig als je met de Wrangler-CLI deployt (npx wrangler deploy).
+# Via het Cloudflare-dashboard heb je dit bestand niet nodig.
+name = "asia2027-votes"
+main = "votes-worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://pascalfacon.github.io"
+
+[[kv_namespaces]]
+binding = "VOTES"
+id = "VERVANG_DOOR_KV_NAMESPACE_ID"
+
+# Familiecode als secret: npx wrangler secret put TRIP_PIN
