@@ -30,6 +30,8 @@ npx wrangler deploy
 |---|---|---|---|
 | GET | `/votes` | | All ballots: `{votes: {traveler: {category: {option: 1/2/3}}}, updated}` |
 | PUT | `/votes/<traveler>` | ballot JSON | Header `X-Trip-Pin` required; replaces that traveler's ballot |
+| GET | `/admin` | | Header `X-Admin-Pin` required. `{data: {bookings, overrides}, rev, updated}` for `admin.html` |
+| PUT | `/admin` | `{data, rev}` | Header `X-Admin-Pin` required. 409 if `rev` is stale (changed on another device); the previous version is kept as `admin:prev` |
 
 Travelers: `pascal`, `anneleen`, `mathieu`, `louise`, `aurelie`, `roan`. Each ballot is stored under its own KV key, so two people voting at the same time never overwrite each other.
 
@@ -40,6 +42,13 @@ Travelers: `pascal`, `anneleen`, `mathieu`, `louise`, `aurelie`, `roan`. Each ba
 - Inside the family anyone with the code could vote under another name. Fine for a holiday vote.
 - CORS only allows the GitHub Pages origin. That stops other websites, not someone using curl with the code.
 - KV is eventually consistent: a vote can take up to a minute to show on another phone.
+- Admin data (bookings, confirmation codes, payments, own prices) needs the separate secret `ADMIN_PIN` to read and to write. It must be at least 8 characters; until it is set, `/admin` answers 503 and `admin.html` keeps its data on the device only. Never store card numbers or passwords in it.
+
+## Admin page (budget)
+
+`admin.html` is not linked from the public pages and is marked noindex. The cost estimates in `js/budget.js` are public (they are in the repository); bookings and payments live only in KV key `admin`, behind `ADMIN_PIN`.
+
+To enable: Worker > Settings > Variables and Secrets > Add, type Secret, name `ADMIN_PIN`, a code of at least 8 characters that differs from `TRIP_PIN`. Deploy.
 
 ## Reset
 

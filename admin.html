@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin: budget Azië 2027</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { background: #f4f1ec; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 18px; }
+  .top { background: var(--deep); color: #fff; padding: 16px 0 0; }
+  .top h1 { font-family: 'Playfair Display', serif; font-size: 1.6em; margin: 0; font-weight: 700; }
+  .top .sub { opacity: .75; font-size: .85em; margin-top: 2px; }
+  .top .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; font-size: .75em; }
+  .chip { border: 1px solid rgba(255,255,255,.25); border-radius: 12px; padding: 3px 9px; white-space: nowrap; }
+  .chip.ok { border-color: #6fcf97; color: #b9f0cf; }
+  .chip.warn { border-color: #f2c94c; color: #ffe8a3; }
+  .chip.bad { border-color: #eb8a8a; color: #ffc9c9; }
+  .tabs { display: flex; gap: 2px; margin-top: 14px; }
+  .tabs button { background: rgba(255,255,255,.08); color: #fff; border: 0; padding: 9px 16px; font: inherit; font-size: .88em; cursor: pointer; border-radius: 8px 8px 0 0; }
+  .tabs button.on { background: #f4f1ec; color: var(--deep); font-weight: 600; }
+
+  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 16px 0; }
+  .kpi { background: #fff; border: 1px solid var(--light-border); border-radius: 10px; padding: 10px 12px; }
+  .kpi .l { font-size: .72em; color: var(--slate); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .v { font-size: 1.35em; font-weight: 600; color: var(--deep); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .kpi .s { font-size: .72em; color: var(--slate); }
+  .kpi.main .v { color: var(--accent); }
+
+  .tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0 10px; font-size: .85em; }
+  .tools label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+  .tools .sp { flex: 1; }
+
+  .sheet-wrap { overflow: auto; background: #fff; border: 1px solid #d8d2c6; border-radius: 6px; max-height: 76vh; }
+  table.sheet { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .8em; font-variant-numeric: tabular-nums; }
+  table.sheet th, table.sheet td { border-right: 1px solid #e6e1d8; border-bottom: 1px solid #e6e1d8; padding: 4px 7px; white-space: nowrap; vertical-align: middle; }
+  table.sheet thead th { position: sticky; top: 0; z-index: 3; background: #ece7de; color: var(--deep); font-weight: 600; text-align: left; font-size: .92em; }
+  table.sheet thead th.rowno { z-index: 4; }
+  table.sheet .rowno { position: sticky; left: 0; z-index: 2; background: #f3efe8; color: #9a9384; text-align: right; width: 30px; font-size: .85em; }
+  table.sheet td.num, table.sheet th.num { text-align: right; }
+  table.sheet tr.grp td { background: var(--deep); color: #fff; font-weight: 600; font-size: .95em; }
+  table.sheet tr.grp td.rowno { background: var(--deep); color: rgba(255,255,255,.5); }
+  table.sheet tr.cat td { background: #f6f2ea; font-weight: 600; }
+  table.sheet tr.cat td.rowno { background: #ece7de; }
+  table.sheet tr.win td.name::before { content: '★ '; color: var(--accent); }
+  table.sheet tr.alt td { color: #6b7280; }
+  table.sheet tr.alt td.name { padding-left: 22px; }
+  table.sheet tr.sub td { background: #fbf9f5; font-weight: 600; }
+  table.sheet tr.total td { background: #e9f3ee; font-weight: 700; color: #135d3b; }
+  table.sheet tr:hover td:not(.rowno) { background-image: linear-gradient(rgba(31,111,120,.05), rgba(31,111,120,.05)); }
+  table.sheet .name { max-width: 330px; overflow: hidden; text-overflow: ellipsis; }
+  table.sheet .src { max-width: 260px; overflow: hidden; text-overflow: ellipsis; color: #6b7280; font-size: .92em; }
+  table.sheet input, table.sheet select { font: inherit; border: 1px solid transparent; background: transparent; padding: 2px 4px; width: 100%; box-sizing: border-box; color: inherit; border-radius: 3px; }
+  table.sheet input:hover, table.sheet select:hover { border-color: #d8d2c6; background: #fff; }
+  table.sheet input:focus, table.sheet select:focus { outline: 2px solid var(--sea); background: #fff; }
+  table.sheet input.num { text-align: right; }
+  table.sheet input.ovr { background: #fff7e6; }
+  .delta-up { color: #b42318; }
+  .delta-down { color: #137333; }
+  .st { display: inline-block; font-size: .85em; padding: 1px 7px; border-radius: 9px; font-weight: 600; }
+  .st.raming { background: #eef0f3; color: #4a5568; }
+  .st.optie { background: #fff2cc; color: #7a5b00; }
+  .st.geboekt { background: #dbeafe; color: #1e40af; }
+  .st.betaald { background: #d1fadf; color: #05603a; }
+  .st.deels { background: #fde7c7; color: #8a4b00; }
+  .st.open { background: #fde2e1; color: #9b1c1c; }
+  .st.geannuleerd { background: #eee; color: #888; text-decoration: line-through; }
+  .rel { font-size: .82em; }
+  .rel.hoog { background: #d1fadf; color: #05603a; }
+  .rel.middel { background: #fff2cc; color: #7a5b00; }
+  .rel.laag { background: #fde2e1; color: #9b1c1c; }
+  .flag { color: #b42318; font-weight: 600; }
+  .muted { color: #8a8478; }
+  .mini { font-size: .78em; }
+  .small-btn { font: inherit; font-size: .8em; border: 1px solid #d8d2c6; background: #fff; border-radius: 4px; padding: 1px 6px; cursor: pointer; color: var(--deep); }
+  .small-btn.danger { color: #b42318; border-color: #f1b4b0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .card { background: #fff; border: 1px solid var(--light-border); border-radius: 10px; padding: 12px 14px; font-size: .85em; }
+  .card h3 { margin: 0 0 8px; font-size: 1em; color: var(--deep); }
+  .card table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .card td { padding: 3px 4px; border-bottom: 1px solid #efeae1; }
+  .card td.num { text-align: right; }
+  .login { max-width: 420px; margin: 40px auto; }
+  .login input[type=password] { font: inherit; padding: 8px 10px; border: 1px solid var(--light-border); border-radius: 8px; width: 100%; box-sizing: border-box; margin: 8px 0; }
+  .notice { margin: 12px 0; }
+  .hidden { display: none !important; }
+  @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } .two { grid-template-columns: 1fr; } }
+  @media print { .top .tabs, .tools, .small-btn { display: none; } .sheet-wrap { max-height: none; overflow: visible; } }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <h1>Budget Azië 2027</h1>
+        <div class="sub">Alleen voor Pascal &bull; ramingen tot er geboekt is &bull; alles in euro aan de koers van vandaag</div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button type="button" data-tab="budget" class="on">Budget per optie</button>
+      <button type="button" data-tab="bookings">Boekingen en betalingen</button>
+      <button type="button" data-tab="rates">Koersen</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="panel login hidden" id="login">
+    <h2 style="margin-top:0;">Admincode</h2>
+    <p class="mini muted">De budgetramingen zijn openbaar; boekingen, bevestigingscodes en betalingen staan op de stemserver en zijn alleen leesbaar met de admincode. Dat is niet de familiecode.</p>
+    <input type="password" id="pin" autocomplete="current-password" placeholder="admincode">
+    <label class="mini"><input type="checkbox" id="remember" checked> Onthouden op dit toestel</label>
+    <div style="margin-top:10px;"><button class="btn" id="go" type="button">Openen</button></div>
+    <p class="mini flag hidden" id="loginerr"></p>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="kpis" id="kpis"></div>
+    <div class="notice" id="notice"></div>
+
+    <!-- ================= BUDGET ================= -->
+    <section id="tab-budget">
+      <div class="tools">
+        <label><input type="checkbox" id="showalt" checked> Alternatieven tonen</label>
+        <label><input type="checkbox" id="showfree"> Gratis activiteiten tonen</label>
+        <span class="sp"></span>
+        <span class="muted mini">Gele cel = eigen prijs (klik ↺ om terug te zetten). Klik een prijs om ze aan te passen.</span>
+        <button class="small-btn" type="button" id="csv-budget">CSV</button>
+      </div>
+      <div class="sheet-wrap"><table class="sheet" id="sheet"></table></div>
+      <p class="mini muted" style="margin-top:8px;">★ = winnaar van de stemming (zo staat het op het reisplan). Δ = verschil met de winnaar voor de hele groep. Hotels: prijs per nacht voor alle kamers samen. Activiteiten: alleen tickets, huur en vervoer ter plaatse; gewone maaltijden staan bij "Eten". Bij een geboekte post telt het geboekte bedrag in plaats van de raming.</p>
+    </section>
+
+    <!-- ================= BOEKINGEN ================= -->
+    <section id="tab-bookings" class="hidden">
+      <div class="tools">
+        <button class="btn" type="button" id="addbk">+ Boeking</button>
+        <label><input type="checkbox" id="showcancel"> Geannuleerde tonen</label>
+        <span class="sp"></span>
+        <span class="muted mini">Elke wijziging bewaart zichzelf. Geen kaartnummers of wachtwoorden invullen.</span>
+        <button class="small-btn" type="button" id="csv-bookings">CSV</button>
+      </div>
+      <div class="sheet-wrap"><table class="sheet" id="bksheet"></table></div>
+      <div class="two">
+        <div class="card"><h3>Per betaalstatus</h3><table id="bypay"></table></div>
+        <div class="card"><h3>Komende deadlines</h3><table id="deadlines"></table></div>
+      </div>
+    </section>
+
+    <!-- ================= KOERSEN ================= -->
+    <section id="tab-rates" class="hidden">
+      <div class="tools"><button class="btn secondary" type="button" id="refreshfx">Koersen vernieuwen</button><span class="sp"></span><span class="mini muted" id="fxinfo"></span></div>
+      <div class="sheet-wrap" style="max-width:720px;"><table class="sheet" id="fxsheet"></table></div>
+      <p class="mini muted" style="margin-top:8px;">Bron: Frankfurter (frankfurter.dev), middenkoersen van centrale banken, meermaals per dag bijgewerkt; terugval op de ECB-referentiekoers en daarna op de koers van 5/12/2026. De pagina haalt de koersen bij elk bezoek en elk uur opnieuw op. Een boeking met een ingevuld "werkelijk €"-bedrag (van je bankafschrift) rekent niet meer met de dagkoers.</p>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="footer">Azi&euml; 2027 &bull; admin &bull; niet gelinkt vanaf de publieke pagina&rsquo;s</div>
+
+<script src="js/config.js"></script>
+<script src="js/options.js"></script>
+<script src="js/votes.js"></script>
+<script src="js/budget.js"></script>
+<script>
+(function () {
+  'use strict';
+  const V = window.TripVotes, T = window.TRIP, B = window.BUDGET, esc = V.esc;
+  const API = V.API;
+  const N = B.travelers;
+  const $ = id => document.getElementById(id);
+  const LSK = { pin: 'asia27.adminPin', fx: 'asia27.fx', local: 'asia27.adminLocal' };
+  const ss = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+
+  let pin = V.lsGet(LSK.pin, '') || ss.get(LSK.pin) || '';
+  let admin = { bookings: [], overrides: {} }, rev = 0, updated = null, mode = 'server';
+  let votes = {}, voteMode = 'local';
+  let fx = null; // { rates: {KRW:..}, date, source, fetched }
+  let saveTimer = null, saving = false, dirty = false, tab = 'budget';
+
+  /* ---------------- helpers ---------------- */
+  const nf0 = new Intl.NumberFormat('nl-BE', { maximumFractionDigits: 0 });
+  const nf2 = new Intl.NumberFormat('nl-BE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const SYM = { EUR: '€', KRW: '₩', JPY: '¥', SGD: 'S$', USD: '$' };
+  const eur = v => (v < 0 ? '−€ ' : '€ ') + nf0.format(Math.abs(Math.round(v)));
+  const money = (c, v) => (SYM[c] || c + ' ') + (c === 'KRW' || c === 'JPY' ? nf0.format(v) : (Math.round(v) === v ? nf0.format(v) : nf2.format(v)));
+  function rate(c) { if (c === 'EUR') return 1; return fx && fx.rates[c] ? fx.rates[c] : B.fallbackRates.rates[c]; }
+  const toEur = (c, v) => (Number(v) || 0) / rate(c);
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1900); }
+  const uid = () => 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const today = () => new Date().toISOString().slice(0, 10);
+
+  /* ---------------- data model ---------------- */
+  // Elke budgetpost heeft een sleutel: id van een vaste post of van een optie.
+  function priceOf(key, base) {
+    const o = admin.overrides[key];
+    if (o && typeof o.a === 'number') return { c: o.c || base.c, a: o.a, ovr: true };
+    return { c: base.c, a: base.a, ovr: false };
+  }
+  function qtyOf(base, catId) {
+    if (base.u === 'pp') return { q: N, label: 'pp × ' + N };
+    if (base.u === 'nacht') { const n = B.nights[catId] || 1; return { q: n, label: 'nacht × ' + n }; }
+    return { q: 1, label: 'groep' };
+  }
+  function bookingsFor(key) { return admin.bookings.filter(b => b.key === key && b.status !== 'geannuleerd'); }
+  function bookingEur(b) { if (typeof b.eur === 'number' && b.eur > 0) return b.eur; return toEur(b.cur || 'EUR', b.amount); }
+  function bookingPaidEur(b) {
+    const amt = Number(b.amount) || 0, paid = Number(b.paid) || 0;
+    if (b.pay === 'betaald') return bookingEur(b);
+    if (!amt || !paid) return 0;
+    return bookingEur(b) * Math.min(1, paid / amt);
+  }
+  function lineState(key) {
+    const bs = bookingsFor(key);
+    if (!bs.length) return { st: 'raming', bs };
+    const booked = bs.filter(b => b.status === 'geboekt');
+    if (!booked.length) return { st: 'optie', bs };
+    const allPaid = booked.every(b => b.pay === 'betaald');
+    const somePaid = booked.some(b => bookingPaidEur(b) > 0);
+    return { st: allPaid ? 'betaald' : somePaid ? 'deels' : 'geboekt', bs };
+  }
+  const ST_LABEL = { raming: 'raming', optie: 'optie', geboekt: 'geboekt', betaald: 'betaald', deels: 'deels betaald', open: 'open', geannuleerd: 'geannuleerd' };
+
+  function winnersMap() {
+    const w = {};
+    T.categories.forEach(cat => { w[cat.id] = V.tally(cat, votes); });
+    return w;
+  }
+
+  /* Alle posten met berekende bedragen. */
+  function compute() {
+    const tallies = winnersMap();
+    const rows = [];
+    const fixedOf = g => B.fixed.filter(f => f.group === g);
+    let planned = 0; // raming of geboekt, per gekozen post
+    const addFixed = f => {
+      const p = priceOf(f.id, f), q = qtyOf(f);
+      const local = p.a * q.q, e = toEur(p.c, local);
+      const s = lineState(f.id);
+      const booked = s.bs.filter(b => b.status === 'geboekt');
+      const used = booked.length ? booked.reduce((t, b) => t + bookingEur(b), 0) : e;
+      return { kind: 'fixed', key: f.id, base: f, p, q, local, e, used, state: s };
+    };
+    const groups = [];
+    ['Vluchten', 'Vervoer'].forEach(g => groups.push({ title: g, lines: fixedOf(g).map(addFixed) }));
+
+    const catBlock = (title, filter) => {
+      const cats = T.categories.filter(filter).map(cat => {
+        const t = tallies[cat.id];
+        const winId = t.winner.opt.id;
+        const opts = cat.options.map(o => {
+          const base = B.options[o.id] || { c: 'EUR', a: 0, u: 'pp', s: 'ontbreekt', r: 'laag' };
+          const p = priceOf(o.id, base), q = qtyOf(base, cat.id);
+          const local = p.a * q.q, e = toEur(p.c, local);
+          const s = lineState(o.id);
+          const booked = s.bs.filter(b => b.status === 'geboekt');
+          const used = booked.length ? booked.reduce((x, b) => x + bookingEur(b), 0) : e;
+          const row = t.rows.find(r => r.opt.id === o.id);
+          return { kind: 'opt', key: o.id, opt: o, base, p, q, local, e, used, state: s, score: row ? row.score : 0, win: o.id === winId };
+        });
+        opts.sort((a, b) => (b.win - a.win) || (b.score - a.score));
+        const win = opts[0];
+        const anyBooked = opts.filter(o => o.state.bs.some(b => b.status === 'geboekt'));
+        const used = anyBooked.length ? anyBooked.reduce((x, o) => x + o.used, 0) : win.used;
+        return { cat, tally: t, opts, win, used, bookedOther: anyBooked.some(o => !o.win) };
+      });
+      return { title, cats };
+    };
+    const hotels = catBlock('Hotels', c => c.kind === 'hotel');
+    const actS = catBlock('Activiteiten Seoul', c => c.kind !== 'hotel' && c.stop === 'seoul');
+    const actO = catBlock('Activiteiten Okinawa', c => c.kind !== 'hotel' && c.stop === 'okinawa');
+    const actG = catBlock('Activiteiten Singapore', c => c.kind !== 'hotel' && c.stop === 'singapore');
+    groups.push(hotels, actS, actO, actG);
+    ['Eten', 'Papieren en extra'].forEach(g => groups.push({ title: g, lines: fixedOf(g).filter(f => !f.pct).map(addFixed) }));
+
+    // som zonder buffer
+    groups.forEach(g => {
+      g.sum = (g.lines || []).reduce((t, l) => t + l.used, 0) + (g.cats || []).reduce((t, c) => t + c.used, 0);
+      planned += g.sum;
+    });
+    const bufLine = B.fixed.find(f => f.pct);
+    const bufPct = (admin.overrides[bufLine.id] && typeof admin.overrides[bufLine.id].a === 'number') ? admin.overrides[bufLine.id].a : bufLine.pct;
+    const buffer = planned * bufPct / 100;
+    groups[groups.length - 1].buffer = { line: bufLine, pct: bufPct, e: buffer };
+    groups[groups.length - 1].sum += buffer;
+
+    // boekingen
+    const live = admin.bookings.filter(b => b.status !== 'geannuleerd');
+    const booked = live.filter(b => b.status === 'geboekt');
+    const confirmed = booked.reduce((t, b) => t + bookingEur(b), 0);
+    const paid = booked.reduce((t, b) => t + bookingPaidEur(b), 0);
+    return { groups, planned: planned + buffer, buffer, confirmed, paid, open: confirmed - paid, tallies };
+  }
+
+  /* ---------------- render: KPI's en chips ---------------- */
+  function renderTop(m) {
+    const notBooked = m.planned - m.confirmed;
+    $('kpis').innerHTML = [
+      ['main', 'Raming totaal', eur(m.planned), 'winnaars + vaste posten + buffer'],
+      ['', 'Per persoon', eur(m.planned / N), N + ' reizigers'],
+      ['', 'Bevestigd geboekt', eur(m.confirmed), Math.round(100 * m.confirmed / (m.planned || 1)) + '% van de raming'],
+      ['', 'Betaald', eur(m.paid), ''],
+      ['', 'Nog te betalen', eur(m.open), 'van wat geboekt is'],
+      ['', 'Nog niet geboekt', eur(notBooked), 'raming']
+    ].map(k => '<div class="kpi ' + k[0] + '"><div class="l">' + k[1] + '</div><div class="v">' + k[2] + '</div><div class="s">' + k[3] + '</div></div>').join('');
+
+    const chips = [];
+    chips.push(fx && fx.source !== 'vast' ? ['ok', 'Koersen ' + fx.date + ' (' + fx.source + ')'] : ['warn', 'Vaste koersen 5/12/2026']);
+    chips.push(voteMode === 'shared' ? ['ok', 'Stemmen live'] : voteMode === 'offline' ? ['bad', 'Stemserver offline'] : ['warn', 'Stemmen lokaal']);
+    if (mode === 'local') chips.push(['warn', 'Admindata alleen op dit toestel']);
+    else chips.push(dirty ? ['warn', 'Niet opgeslagen'] : ['ok', updated ? 'Opgeslagen ' + new Date(updated).toLocaleString('nl-BE', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Server']);
+    $('chips').innerHTML = chips.map(c => '<span class="chip ' + c[0] + '">' + esc(c[1]) + '</span>').join('');
+  }
+
+  /* ---------------- render: budget ---------------- */
+  function relTag(r) { return r ? '<span class="rel ' + r + '">' + r + '</span>' : ''; }
+  function stTag(st) { return '<span class="st ' + st + '">' + ST_LABEL[st] + '</span>'; }
+  function priceCell(key, p) {
+    const step = p.c === 'KRW' ? 1000 : p.c === 'JPY' ? 100 : 1;
+    return '<td class="num"><div style="display:flex;gap:3px;align-items:center;justify-content:flex-end;"><span class="muted">' + (SYM[p.c] || p.c) + '</span>' +
+      '<input class="num' + (p.ovr ? ' ovr' : '') + '" type="number" min="0" step="' + step + '" data-ovr="' + key + '" data-cur="' + p.c + '" value="' + p.a + '" style="width:92px">' +
+      (p.ovr ? '<button class="small-btn" type="button" title="Terug naar raming" data-reset="' + key + '">↺</button>' : '') + '</div></td>';
+  }
+
+  function renderBudget(m) {
+    const showAlt = $('showalt').checked, showFree = $('showfree').checked;
+    let r = 0, html = '';
+    const rn = () => '<td class="rowno">' + (++r) + '</td>';
+    html += '<thead><tr><th class="rowno"></th><th>Post</th><th>Wanneer</th><th class="num">Punten</th><th>Basis</th><th class="num">Prijs</th><th class="num">Totaal lokaal</th><th class="num">Totaal €</th><th class="num">Δ € t.o.v. winnaar</th><th class="num">Per persoon €</th><th>Status</th><th>Bron</th><th>Betrouwb.</th></tr></thead><tbody>';
+    const lineRow = (l, cls) => {
+      const s = l.state;
+      const usedNote = s.bs.some(b => b.status === 'geboekt') ? '<div class="mini muted">raming ' + eur(l.e) + '</div>' : '';
+      return '<tr class="' + (cls || '') + '">' + rn() +
+        '<td class="name" title="' + esc((l.base.name || l.opt && l.opt.name || '') + (l.base.n ? ' · ' + l.base.n : '')) + '">' + esc(l.base.name || l.opt.name) + (l.base.n ? ' <span class="muted mini">· ' + esc(l.base.n) + '</span>' : '') + '</td>' +
+        '<td>' + esc(l.base.when || '') + '</td><td class="num"></td><td>' + l.q.label + '</td>' + priceCell(l.key, l.p) +
+        '<td class="num">' + money(l.p.c, l.local) + '</td><td class="num"><strong>' + eur(l.used) + '</strong>' + usedNote + '</td><td></td>' +
+        '<td class="num">' + eur(l.used / N) + '</td><td>' + stTag(s.st) + '</td><td class="src" title="' + esc(l.base.s || '') + '">' + esc(l.base.s || '') + '</td><td>' + relTag(l.base.r) + '</td></tr>';
+    };
+    m.groups.forEach(g => {
+      html += '<tr class="grp">' + rn() + '<td colspan="5">' + esc(g.title) + '</td><td class="num"></td><td class="num">' + eur(g.sum) + '</td><td></td><td class="num">' + eur(g.sum / N) + '</td><td colspan="3"></td></tr>';
+      (g.lines || []).forEach(l => { html += lineRow(l); });
+      if (g.buffer) {
+        const b = g.buffer;
+        html += '<tr>' + rn() + '<td class="name">' + esc(b.line.name.replace('5%', b.pct + '%')) + '</td><td></td><td></td><td>% van rest</td>' +
+          '<td class="num"><div style="display:flex;gap:3px;align-items:center;justify-content:flex-end;"><input class="num' + (admin.overrides[b.line.id] ? ' ovr' : '') + '" type="number" min="0" max="50" step="1" data-ovr="' + b.line.id + '" data-cur="EUR" value="' + b.pct + '" style="width:60px"><span class="muted">%</span></div></td>' +
+          '<td></td><td class="num"><strong>' + eur(b.e) + '</strong></td><td></td><td class="num">' + eur(b.e / N) + '</td><td>' + stTag('raming') + '</td><td class="src">Eigen keuze</td><td></td></tr>';
+      }
+      (g.cats || []).forEach(c => {
+        const t = c.tally;
+        const lead = t.voters ? t.voters + '/6 gestemd' : 'nog geen stemmen';
+        html += '<tr class="cat">' + rn() + '<td class="name">' + esc(c.cat.title) + (c.bookedOther ? ' <span class="flag mini">· geboekte optie is niet de winnaar</span>' : '') + '</td><td>' + esc(c.cat.when) + '</td><td class="num mini muted">' + lead + '</td><td></td><td></td><td></td><td class="num">' + eur(c.used) + '</td><td></td><td class="num">' + eur(c.used / N) + '</td><td></td><td></td><td></td></tr>';
+        c.opts.forEach(o => {
+          if (!o.win && !showAlt) return;
+          if (!o.win && !showFree && o.p.a === 0 && !o.state.bs.length) return;
+          const d = o.e - c.win.e;
+          const delta = o.win ? '' : (Math.round(d) === 0 ? '<span class="muted">0</span>' : '<span class="' + (d > 0 ? 'delta-up' : 'delta-down') + '">' + (d > 0 ? '+' : '') + eur(d).replace('€ ', '€') + '</span>');
+          const usedNote = o.state.bs.some(b => b.status === 'geboekt') ? '<div class="mini muted">raming ' + eur(o.e) + '</div>' : '';
+          html += '<tr class="' + (o.win ? 'win' : 'alt') + '">' + rn() +
+            '<td class="name" title="' + esc(o.opt.name + (o.base.n ? ' · ' + o.base.n : '')) + '">' + esc(o.opt.name) + (o.base.n ? ' <span class="muted mini">· ' + esc(o.base.n) + '</span>' : '') + '</td>' +
+            '<td></td><td class="num">' + o.score + '</td><td>' + o.q.label + '</td>' + priceCell(o.key, o.p) +
+            '<td class="num">' + money(o.p.c, o.local) + '</td><td class="num">' + (o.win ? '<strong>' + eur(o.used) + '</strong>' : eur(o.used)) + usedNote + '</td><td class="num">' + delta + '</td>' +
+            '<td class="num">' + eur(o.used / N) + '</td><td>' + stTag(o.state.st) + '</td><td class="src" title="' + esc(o.base.s || '') + '">' + esc(o.base.s || '') + '</td><td>' + relTag(o.base.r) + '</td></tr>';
+        });
+      });
+    });
+    html += '<tr class="total">' + rn() + '<td colspan="5">Totaal (winnaars, vaste posten en buffer)</td><td class="num"></td><td class="num">' + eur(m.planned) + '</td><td></td><td class="num">' + eur(m.planned / N) + '</td><td colspan="3"></td></tr>';
+
+    // Bandbreedte: goedkoopste en duurste keuze per categorie
+    let lo = 0, hi = 0;
+    m.groups.forEach(g => {
+      (g.lines || []).forEach(l => { lo += l.used; hi += l.used; });
+      (g.cats || []).forEach(c => { const es = c.opts.map(o => o.e); lo += Math.min.apply(null, es); hi += Math.max.apply(null, es); });
+    });
+    const bp = m.groups[m.groups.length - 1].buffer.pct / 100;
+    html += '<tr class="sub">' + rn() + '<td colspan="5">Bandbreedte: overal de goedkoopste keuze</td><td></td><td class="num">' + eur(lo * (1 + bp)) + '</td><td></td><td class="num">' + eur(lo * (1 + bp) / N) + '</td><td colspan="3" class="muted mini">incl. buffer</td></tr>';
+    html += '<tr class="sub">' + rn() + '<td colspan="5">Bandbreedte: overal de duurste keuze</td><td></td><td class="num">' + eur(hi * (1 + bp)) + '</td><td></td><td class="num">' + eur(hi * (1 + bp) / N) + '</td><td colspan="3" class="muted mini">incl. buffer</td></tr>';
+    html += '</tbody>';
+    const wrap = $('sheet').parentNode, st = wrap.scrollTop, sl = wrap.scrollLeft;
+    $('sheet').innerHTML = html;
+    wrap.scrollTop = st; wrap.scrollLeft = sl;
+  }
+
+  /* ---------------- render: boekingen ---------------- */
+  function keyOptions() {
+    let html = '<option value="">(los, geen budgetpost)</option>';
+    ['Vluchten', 'Vervoer', 'Eten', 'Papieren en extra'].forEach(g => {
+      html += '<optgroup label="' + g + '">' + B.fixed.filter(f => f.group === g && !f.pct).map(f => '<option value="' + f.id + '">' + esc(f.name) + '</option>').join('') + '</optgroup>';
+    });
+    let last = '';
+    T.categories.forEach(c => {
+      html += '<optgroup label="' + esc((c.kind === 'hotel' ? 'Hotel · ' : '') + c.title + ' · ' + c.when) + '">' + c.options.map(o => '<option value="' + o.id + '">' + esc(o.name) + '</option>').join('') + '</optgroup>';
+    });
+    return html;
+  }
+  const KEYOPTS = keyOptions();
+  const CURS = ['EUR'].concat(B.currencies);
+  const SELW = { status: 108, cur: 74, pay: 118 };
+  const sel = (field, val, opts, id) => '<select data-bk="' + id + '" data-f="' + field + '" style="min-width:' + (SELW[field] || 90) + 'px">' + opts.map(o => '<option' + (o === val ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
+  const inp = (field, val, id, type, extra) => '<input data-bk="' + id + '" data-f="' + field + '" type="' + (type || 'text') + '" value="' + esc(val == null ? '' : String(val)) + '"' + (extra || '') + '>';
+  function labelForKey(k) {
+    const f = B.fixed.find(x => x.id === k); if (f) return f.name;
+    for (const c of T.categories) { const o = c.options.find(x => x.id === k); if (o) return o.name; }
+    return '';
+  }
+
+  function renderBookings(m) {
+    const showC = $('showcancel').checked;
+    const list = admin.bookings.filter(b => showC || b.status !== 'geannuleerd');
+    let r = 0, html = '<thead><tr><th class="rowno"></th><th>Budgetpost</th><th>Omschrijving</th><th>Data</th><th>Voor wie</th><th>Leverancier</th><th>Bevestigingscode</th><th>Status</th><th>Valuta</th><th class="num">Bedrag</th><th class="num">Werkelijk €</th><th class="num">€</th><th>Betaling</th><th class="num">Betaald (valuta)</th><th class="num">Betaald €</th><th>Betalen vóór</th><th>Gratis annuleren tot</th><th>Notities</th><th></th></tr></thead><tbody>';
+    if (!list.length) html += '<tr><td class="rowno">1</td><td colspan="18" class="muted">Nog geen boekingen. Klik "+ Boeking" zodra er iets geboekt of in optie genomen is.</td></tr>';
+    list.forEach(b => {
+      const e = b.status === 'geannuleerd' ? 0 : bookingEur(b), pe = b.status === 'geannuleerd' ? 0 : bookingPaidEur(b);
+      const late = b.pay !== 'betaald' && b.due && b.due < today();
+      html += '<tr>' + '<td class="rowno">' + (++r) + '</td>' +
+        '<td style="min-width:200px"><select data-bk="' + b.id + '" data-f="key">' + KEYOPTS.replace('value="' + (b.key || '') + '"', 'value="' + (b.key || '') + '" selected') + '</select></td>' +
+        '<td style="min-width:190px">' + inp('item', b.item, b.id) + '</td>' +
+        '<td style="min-width:110px">' + inp('dates', b.dates, b.id) + '</td>' +
+        '<td style="min-width:70px">' + inp('covers', b.covers, b.id) + '</td>' +
+        '<td style="min-width:120px">' + inp('supplier', b.supplier, b.id) + '</td>' +
+        '<td style="min-width:120px">' + inp('ref', b.ref, b.id, 'text', ' style="font-family:monospace"') + '</td>' +
+        '<td>' + sel('status', b.status || 'geboekt', ['geboekt', 'optie', 'geannuleerd'], b.id) + '</td>' +
+        '<td>' + sel('cur', b.cur || 'EUR', CURS, b.id) + '</td>' +
+        '<td style="min-width:95px">' + inp('amount', b.amount, b.id, 'number', ' class="num" min="0" step="any"') + '</td>' +
+        '<td style="min-width:85px">' + inp('eur', b.eur, b.id, 'number', ' class="num" min="0" step="any" placeholder="koers"') + '</td>' +
+        '<td class="num"><strong>' + eur(e) + '</strong></td>' +
+        '<td>' + sel('pay', b.pay || 'open', ['open', 'voorschot', 'betaald', 'ter plaatse', 'terugbetaald'], b.id) + '</td>' +
+        '<td style="min-width:90px">' + inp('paid', b.paid, b.id, 'number', ' class="num" min="0" step="any"') + '</td>' +
+        '<td class="num">' + eur(pe) + '</td>' +
+        '<td' + (late ? ' class="flag"' : '') + '>' + inp('due', b.due, b.id, 'date') + '</td>' +
+        '<td>' + inp('cancel', b.cancel, b.id, 'date') + '</td>' +
+        '<td style="min-width:180px">' + inp('notes', b.notes, b.id) + '</td>' +
+        '<td><button class="small-btn danger" type="button" data-del="' + b.id + '">' + (pendingDel === b.id ? 'Zeker?' : '✕') + '</button></td></tr>';
+    });
+    html += '<tr class="total"><td class="rowno"></td><td colspan="10">Totaal bevestigd (status geboekt)</td><td class="num">' + eur(m.confirmed) + '</td><td></td><td></td><td class="num">' + eur(m.paid) + '</td><td colspan="4">Nog te betalen: ' + eur(m.open) + '</td></tr></tbody>';
+    const wrap = $('bksheet').parentNode, st = wrap.scrollTop, sl = wrap.scrollLeft;
+    $('bksheet').innerHTML = html;
+    wrap.scrollTop = st; wrap.scrollLeft = sl;
+
+    // per betaalstatus
+    const by = {};
+    admin.bookings.filter(b => b.status === 'geboekt').forEach(b => { const k = b.pay || 'open'; by[k] = by[k] || { n: 0, e: 0, p: 0 }; by[k].n++; by[k].e += bookingEur(b); by[k].p += bookingPaidEur(b); });
+    const keys = Object.keys(by);
+    $('bypay').innerHTML = keys.length ? '<tr><td class="muted">Status</td><td class="num muted">Aantal</td><td class="num muted">Bedrag</td><td class="num muted">Betaald</td></tr>' +
+      keys.map(k => '<tr><td>' + esc(k) + '</td><td class="num">' + by[k].n + '</td><td class="num">' + eur(by[k].e) + '</td><td class="num">' + eur(by[k].p) + '</td></tr>').join('') : '<tr><td class="muted">Nog niets geboekt.</td></tr>';
+    // deadlines
+    const dl = [];
+    admin.bookings.filter(b => b.status !== 'geannuleerd').forEach(b => {
+      if (b.due && b.pay !== 'betaald') dl.push([b.due, 'Betalen', b]);
+      if (b.cancel && b.cancel >= today()) dl.push([b.cancel, 'Laatste dag gratis annuleren', b]);
+    });
+    dl.sort((a, b) => a[0] < b[0] ? -1 : 1);
+    $('deadlines').innerHTML = dl.length ? dl.slice(0, 12).map(d => '<tr><td' + (d[0] < today() ? ' class="flag"' : '') + '>' + esc(d[0]) + '</td><td>' + d[1] + '</td><td>' + esc(d[2].item || labelForKey(d[2].key)) + '</td></tr>').join('') : '<tr><td class="muted">Geen deadlines ingevuld.</td></tr>';
+  }
+
+  /* ---------------- render: koersen ---------------- */
+  function renderRates() {
+    const f = fx || { rates: B.fallbackRates.rates, date: B.fallbackRates.date, source: 'vast' };
+    $('fxinfo').textContent = 'Koersdatum ' + f.date + ' · bron ' + f.source + (f.fetched ? ' · opgehaald ' + new Date(f.fetched).toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' }) : '');
+    let html = '<thead><tr><th class="rowno"></th><th>Valuta</th><th class="num">1 EUR =</th><th class="num">€ per 1.000</th><th class="num">Vaste koers 5/12</th><th class="num">Verschil</th></tr></thead><tbody>';
+    let r = 0;
+    B.currencies.forEach(c => {
+      const now = rate(c), base = B.fallbackRates.rates[c], d = (now - base) / base * 100;
+      html += '<tr><td class="rowno">' + (++r) + '</td><td>' + c + ' (' + SYM[c] + ')</td><td class="num">' + (now >= 100 ? nf2.format(now) : now.toFixed(4)) + '</td><td class="num">€ ' + nf2.format(1000 / now) + '</td><td class="num">' + (base >= 100 ? nf2.format(base) : base.toFixed(4)) + '</td><td class="num ' + (d > 0 ? 'delta-down' : d < 0 ? 'delta-up' : '') + '">' + (d > 0 ? '+' : '') + d.toFixed(2) + '%</td></tr>';
+    });
+    html += '</tbody>';
+    $('fxsheet').innerHTML = html;
+  }
+
+  let pendingDel = null;
+  function render() {
+    const m = compute();
+    renderTop(m);
+    if (tab === 'budget') renderBudget(m);
+    if (tab === 'bookings') renderBookings(m);
+    if (tab === 'rates') renderRates();
+  }
+
+  /* ---------------- koersen ophalen ---------------- */
+  async function loadFx(force) {
+    try { const c = JSON.parse(V.lsGet(LSK.fx, 'null')); if (c && c.rates) fx = c; } catch (e) {}
+    if (!force && fx && Date.now() - fx.fetched < 60 * 60 * 1000) return;
+    const q = B.currencies.join(',');
+    try {
+      const r = await fetch('https://api.frankfurter.dev/v2/rates?base=EUR&quotes=' + q, { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      const rates = {}; let date = '';
+      (Array.isArray(j) ? j : []).forEach(x => { if (x && x.quote && x.rate) { rates[x.quote] = x.rate; date = x.date || date; } });
+      if (B.currencies.some(c => !rates[c])) throw new Error('onvolledig');
+      fx = { rates, date, source: 'Frankfurter', fetched: Date.now() };
+    } catch (e) {
+      try {
+        const r = await fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=' + q, { cache: 'no-store' });
+        const j = await r.json();
+        if (!j.rates) throw new Error('geen koersen');
+        fx = { rates: j.rates, date: j.date, source: 'ECB via Frankfurter', fetched: Date.now() };
+      } catch (e2) {
+        if (!fx) fx = { rates: B.fallbackRates.rates, date: B.fallbackRates.date, source: 'vast', fetched: 0 };
+      }
+    }
+    if (fx.source !== 'vast') V.lsSet(LSK.fx, JSON.stringify(fx));
+  }
+
+  /* ---------------- admindata laden en bewaren ---------------- */
+  async function loadAdmin() {
+    if (!API) { mode = 'local'; readLocal(); return { ok: true }; }
+    try {
+      const r = await fetch(API.replace(/\/+$/, '') + '/admin', { headers: { 'X-Admin-Pin': pin }, cache: 'no-store' });
+      if (r.status === 401) return { ok: false, pin: true };
+      if (r.status === 503) { mode = 'local'; readLocal(); return { ok: true, notConfigured: true }; }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      admin = { bookings: (j.data && j.data.bookings) || [], overrides: (j.data && j.data.overrides) || {} };
+      rev = j.rev || 0; updated = j.updated; mode = 'server';
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: String(e.message || e) };
+    }
+  }
+  function readLocal() {
+    try { const j = JSON.parse(V.lsGet(LSK.local, 'null')); if (j) { admin = { bookings: j.bookings || [], overrides: j.overrides || {} }; updated = j.updated; } } catch (e) {}
+  }
+  function scheduleSave() { dirty = true; renderTop(compute()); clearTimeout(saveTimer); saveTimer = setTimeout(save, 900); }
+  async function save() {
+    if (saving) { scheduleSave(); return; }
+    if (mode === 'local') {
+      updated = new Date().toISOString();
+      V.lsSet(LSK.local, JSON.stringify({ bookings: admin.bookings, overrides: admin.overrides, updated }));
+      dirty = false; renderTop(compute()); toast('Bewaard op dit toestel'); return;
+    }
+    saving = true;
+    try {
+      const r = await fetch(API.replace(/\/+$/, '') + '/admin', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': pin },
+        body: JSON.stringify({ data: admin, rev })
+      });
+      if (r.status === 409) {
+        toast('Elders gewijzigd: nieuwste versie geladen, je laatste wijziging opnieuw doen');
+        await loadAdmin(); dirty = false; render(); return;
+      }
+      if (r.status === 401) { toast('Admincode klopt niet meer'); showLogin('De admincode is gewijzigd. Vul de nieuwe in.'); return; }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      rev = j.rev; updated = j.updated; dirty = false;
+      renderTop(compute()); toast('Opgeslagen');
+    } catch (e) {
+      toast('Opslaan mislukt, opnieuw over 10 s');
+      clearTimeout(saveTimer); saveTimer = setTimeout(save, 10000);
+    } finally { saving = false; }
+  }
+
+  /* ---------------- events ---------------- */
+  $('tabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]'); if (!b) return;
+    tab = b.dataset.tab;
+    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+    ['budget', 'bookings', 'rates'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== tab));
+    render();
+  });
+  ['showalt', 'showfree', 'showcancel'].forEach(id => $(id).addEventListener('change', render));
+
+  $('sheet').addEventListener('change', e => {
+    const i = e.target.closest('input[data-ovr]'); if (!i) return;
+    const key = i.dataset.ovr, v = i.value === '' ? null : Number(i.value);
+    if (v == null || !isFinite(v) || v < 0) { delete admin.overrides[key]; }
+    else admin.overrides[key] = { c: i.dataset.cur, a: v };
+    scheduleSave(); render();
+  });
+  $('sheet').addEventListener('click', e => {
+    const b = e.target.closest('button[data-reset]'); if (!b) return;
+    delete admin.overrides[b.dataset.reset]; scheduleSave(); render();
+  });
+
+  $('addbk').addEventListener('click', () => {
+    admin.bookings.unshift({ id: uid(), key: '', item: '', dates: '', covers: '6', supplier: '', ref: '', status: 'geboekt', cur: 'EUR', amount: 0, pay: 'open', paid: 0 });
+    scheduleSave(); render();
+    const first = document.querySelector('#bksheet tbody select[data-f="key"]'); if (first) first.focus();
+  });
+  $('bksheet').addEventListener('change', e => {
+    const el = e.target.closest('[data-bk]'); if (!el) return;
+    const b = admin.bookings.find(x => x.id === el.dataset.bk); if (!b) return;
+    const f = el.dataset.f; let v = el.value;
+    if (['amount', 'paid', 'eur'].includes(f)) { v = v === '' ? null : Number(v); if (v != null && (!isFinite(v) || v < 0)) v = null; }
+    if (v === null) delete b[f]; else b[f] = v;
+    if (f === 'key' && v && !b.item) b.item = labelForKey(v);
+    if (f === 'key' && v) { const base = B.fixed.find(x => x.id === v) || B.options[v]; if (base && (!b.amount || b.amount === 0)) b.cur = base.c; }
+    if (f === 'pay' && v === 'betaald' && b.amount && !b.paid) b.paid = b.amount;
+    scheduleSave(); render();
+  });
+  $('bksheet').addEventListener('click', e => {
+    const d = e.target.closest('button[data-del]'); if (!d) return;
+    if (pendingDel !== d.dataset.del) { pendingDel = d.dataset.del; render(); setTimeout(() => { if (pendingDel) { pendingDel = null; render(); } }, 4000); return; }
+    admin.bookings = admin.bookings.filter(b => b.id !== pendingDel); pendingDel = null; scheduleSave(); render();
+  });
+  $('refreshfx').addEventListener('click', async () => { await loadFx(true); render(); toast('Koersen vernieuwd'); });
+
+  function csv(rows) { return rows.map(r => r.map(c => { const s = String(c == null ? '' : c); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(';')).join('\n'); }
+  function download(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+  $('csv-budget').addEventListener('click', () => {
+    const m = compute(), rows = [['Groep', 'Categorie', 'Post', 'Winnaar', 'Punten', 'Basis', 'Valuta', 'Prijs', 'Totaal lokaal', 'Totaal EUR', 'Status', 'Bron', 'Betrouwbaarheid']];
+    m.groups.forEach(g => {
+      (g.lines || []).forEach(l => rows.push([g.title, '', l.base.name, '', '', l.q.label, l.p.c, l.p.a, Math.round(l.local), Math.round(l.used), ST_LABEL[l.state.st], l.base.s || '', l.base.r || '']));
+      if (g.buffer) rows.push([g.title, '', 'Buffer ' + g.buffer.pct + '%', '', '', '', 'EUR', '', '', Math.round(g.buffer.e), 'raming', '', '']);
+      (g.cats || []).forEach(c => c.opts.forEach(o => rows.push([g.title, c.cat.title + ' (' + c.cat.when + ')', o.opt.name, o.win ? 'ja' : '', o.score, o.q.label, o.p.c, o.p.a, Math.round(o.local), Math.round(o.used), ST_LABEL[o.state.st], o.base.s || '', o.base.r || ''])));
+    });
+    rows.push(['Totaal', '', '', '', '', '', 'EUR', '', '', Math.round(m.planned)]);
+    download('asia2027-budget-' + today() + '.csv', csv(rows));
+  });
+  $('csv-bookings').addEventListener('click', () => {
+    const rows = [['Budgetpost', 'Omschrijving', 'Data', 'Voor wie', 'Leverancier', 'Bevestigingscode', 'Status', 'Valuta', 'Bedrag', 'EUR', 'Betaling', 'Betaald', 'Betaald EUR', 'Betalen voor', 'Gratis annuleren tot', 'Notities']];
+    admin.bookings.forEach(b => rows.push([labelForKey(b.key), b.item, b.dates, b.covers, b.supplier, b.ref, b.status, b.cur, b.amount, Math.round(bookingEur(b)), b.pay, b.paid, Math.round(bookingPaidEur(b)), b.due, b.cancel, b.notes]));
+    download('asia2027-boekingen-' + today() + '.csv', csv(rows));
+  });
+
+  /* ---------------- start ---------------- */
+  function showLogin(msg) {
+    $('app').classList.add('hidden'); $('login').classList.remove('hidden');
+    const er = $('loginerr'); er.textContent = msg || ''; er.classList.toggle('hidden', !msg);
+    $('pin').focus();
+  }
+  async function start() {
+    const [res] = await Promise.all([loadAdmin(), loadFx(false), V.loadVotes().then(v => { votes = v.votes; voteMode = v.mode; })]);
+    if (!res.ok && res.pin) { showLogin(pin ? 'Deze admincode klopt niet.' : ''); return; }
+    $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+    const note = [];
+    if (res.notConfigured) note.push('<div class="warn"><strong>De admincode is nog niet ingesteld op de stemserver</strong> (secret <code>ADMIN_PIN</code>, minstens 8 tekens). Tot dan bewaart deze pagina boekingen en eigen prijzen alleen op dit toestel.</div>');
+    if (!API) note.push('<div class="warn">Geen stemserver ingesteld in js/config.js: alles blijft op dit toestel.</div>');
+    if (!res.ok && res.error) note.push('<div class="warn">De stemserver is niet bereikbaar (' + esc(res.error) + '). Probeer later opnieuw; wijzigingen worden nu niet bewaard.</div>');
+    $('notice').innerHTML = note.join('');
+    render();
+  }
+  $('go').addEventListener('click', () => {
+    pin = $('pin').value.trim(); if (!pin) return;
+    if ($('remember').checked) V.lsSet(LSK.pin, pin); else { V.lsSet(LSK.pin, ''); ss.set(LSK.pin, pin); }
+    start();
+  });
+  $('pin').addEventListener('keydown', e => { if (e.key === 'Enter') $('go').click(); });
+
+  setInterval(async () => { await loadFx(false); if (!dirty) render(); }, 15 * 60 * 1000);
+  setInterval(async () => { const v = await V.loadVotes(); if (v.mode !== 'offline') { votes = v.votes; voteMode = v.mode; if (!dirty && !document.activeElement.matches('input,select')) render(); } }, 60 * 1000);
+
+  start();
+})();
+</script>
+</body>
+</html>

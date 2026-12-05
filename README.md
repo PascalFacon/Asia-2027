@@ -19,6 +19,8 @@ Flights, dates and the Zamami island base are fixed. For every hotel and every a
 | `js/votes.js` | Scoring, loading and saving votes, card rendering, Tripadvisor tags |
 | `js/plan.js` | Builds the trip page from the winners |
 | `js/config.js` | URL of the vote server |
+| `admin.html` | Pascal's budget page: every option priced, winners totalled, bookings and payments (not linked, noindex, admin code) |
+| `js/budget.js` | Cost estimates per fixed item and per option, with source and reliability |
 | `css/style.css` | Shared styles |
 | `worker/` | Cloudflare Worker + KV that stores the votes; setup in `worker/README.md` |
 
@@ -67,3 +69,5 @@ The live booking list on the page follows the vote. Fixed items:
 - 2026-12-05: photos for 69 of 70 options (Wikimedia Commons, each checked by eye; author and licence in every caption, also for the older photos). Where a hotel has no free photo, the caption says what is shown instead (street, harbour, station). Photos load directly from thumb.wikimedia.org and hide themselves if they fail.
 - 2026-12-05: layout: one-line scrollable nav on phones; on the voting page the options of each choice sit side by side (swipe on phones, grid on desktop), long texts fold open with "meer lezen", a jump bar marks the choices you already voted on, stop banners with photos.
 - 2026-12-05: **infrastructure:** vote server deployed on Cloudflare (account pascal@facon.be). KV namespace `asia2027-votes` (id `b58ab9b242ff4025bb758db90332b110`); Worker `asia2027-votes` at https://asia2027-votes.pascal-6e2.workers.dev with the code from `worker/votes-worker.js`; binding `VOTES` to that namespace; variable `ALLOWED_ORIGINS` = `https://pascalfacon.github.io`; secret `TRIP_PIN` set by Pascal (not in the repo). `js/config.js` `apiUrl` now points to the Worker and the KV id is filled in `worker/wrangler.toml`. Checked: `GET /votes` returns an empty result, a save with a wrong code is refused (401).
+- 2026-12-05: admin page `admin.html` with cost estimates in `js/budget.js` (flights, transport, food, all 70 options; source and reliability per line). Spreadsheet view per option with the vote winners totalled, own price overrides, a bookings and payments tab, and live exchange rates from Frankfurter (ECB fallback, then fixed rates of 5/12/2026). Not linked from the public pages, noindex.
+- 2026-12-05: **infrastructure:** Worker `asia2027-votes` extended with `GET/PUT /admin` (bookings, payments, own prices) in KV key `admin`, previous version kept as `admin:prev`, optimistic locking with `rev`. New Worker secret `ADMIN_PIN` (at least 8 characters, set by Pascal, not in the repo). Header `X-Admin-Pin` added to CORS.
